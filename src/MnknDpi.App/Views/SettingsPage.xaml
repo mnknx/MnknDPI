@@ -1,0 +1,76 @@
+<UserControl x:Class="MnknDpi.App.Views.SettingsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer Focusable="False" VerticalScrollBarVisibility="Auto">
+        <StackPanel MaxWidth="900" Margin="12,8,24,24">
+            <TextBlock Style="{StaticResource PageTitle}" Text="{DynamicResource T.Nav.Settings}" />
+            <TextBlock Margin="0,20,0,8" Style="{StaticResource Heading}" Text="{DynamicResource T.Settings.General}" />
+            <Border Padding="20,8" Style="{StaticResource Card}">
+                <StackPanel>
+                    <HeaderedContentControl Header="{DynamicResource T.Settings.Startup}" Tag="{DynamicResource T.Settings.Startup.Detail}" Style="{StaticResource Row}">
+                        <CheckBox AutomationProperties.Name="{DynamicResource T.Settings.Startup}" IsChecked="{Binding StartsWithWindows}" Style="{StaticResource Switch}" />
+                    </HeaderedContentControl>
+                    <HeaderedContentControl Header="{DynamicResource T.Settings.Connect}" Tag="{DynamicResource T.Settings.Connect.Detail}" Style="{StaticResource Row}">
+                        <CheckBox AutomationProperties.Name="{DynamicResource T.Settings.Connect}" IsChecked="{Binding ConnectOnLaunch}" Style="{StaticResource Switch}" />
+                    </HeaderedContentControl>
+                    <HeaderedContentControl Header="{DynamicResource T.Settings.Tray}" Tag="{DynamicResource T.Settings.Tray.Detail}" Style="{StaticResource Row}">
+                        <CheckBox AutomationProperties.Name="{DynamicResource T.Settings.Tray}" IsChecked="{Binding KeepInTray}" Style="{StaticResource Switch}" />
+                    </HeaderedContentControl>
+                    <HeaderedContentControl Header="{DynamicResource T.Settings.Theme}" Style="{StaticResource Row}">
+                        <ComboBox AutomationProperties.Name="{DynamicResource T.Settings.Theme}" ItemsSource="{Binding Themes}" SelectedItem="{Binding Theme}" />
+                    </HeaderedContentControl>
+                    <HeaderedContentControl Header="{DynamicResource T.Settings.Language}" Style="{StaticResource Row}">
+                        <ComboBox AutomationProperties.Name="{DynamicResource T.Settings.Language}" ItemsSource="{Binding Languages}" SelectedItem="{Binding Language}" />
+                    </HeaderedContentControl>
+                </StackPanel>
+            </Border>
+            <TextBlock Margin="0,20,0,8" Style="{StaticResource Heading}" Text="{DynamicResource T.Settings.Network}" />
+            <Border Padding="20,8" Style="{StaticResource Card}">
+                <StackPanel>
+                    <HeaderedContentControl Header="{DynamicResource T.Settings.Dns}" Tag="{DynamicResource T.Settings.Dns.Detail}" Style="{StaticResource Row}">
+                        <ComboBox AutomationProperties.Name="{DynamicResource T.Settings.Dns}" ItemsSource="{Binding DnsServers}" SelectedItem="{Binding Dns}" />
+                    </HeaderedContentControl>
+                </StackPanel>
+            </Border>
+            <TextBlock Margin="0,20,0,8" Style="{StaticResource Heading}" Text="{DynamicResource T.Settings.Custom}" />
+            <Border Padding="20,8" Style="{StaticResource Card}">
+                <StackPanel>
+                    <DockPanel Margin="0,8">
+                        <Button Command="{Binding UseCustomCommand}" Content="{DynamicResource T.Settings.Custom.Use}" DockPanel.Dock="Right">
+                            <Button.Style>
+                                <Style BasedOn="{StaticResource PlainButton}" TargetType="Button">
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsCustomProfile}" Value="True">
+                                            <Setter Property="Visibility" Value="Collapsed" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Button.Style>
+                        </Button>
+                        <TextBlock VerticalAlignment="Center" Style="{StaticResource Quiet}" Text="{DynamicResource T.Settings.Custom.Detail}" />
+                    </DockPanel>
+                    <StackPanel IsEnabled="{Binding IsCustomProfile}">
+                        <HeaderedContentControl Header="{DynamicResource T.Settings.Split}" Tag="{DynamicResource T.Settings.Split.Detail}" Style="{StaticResource Row}">
+                            <TextBox Width="80" AutomationProperties.Name="{DynamicResource T.Settings.Split}" Text="{Binding SplitPosition}" TextAlignment="Right" />
+                        </HeaderedContentControl>
+                        <HeaderedContentControl Header="{DynamicResource T.Settings.SplitHost}" Style="{StaticResource Row}">
+                            <CheckBox AutomationProperties.Name="{DynamicResource T.Settings.SplitHost}" IsChecked="{Binding SplitInsideHostName}" Style="{StaticResource Switch}" />
+                        </HeaderedContentControl>
+                        <HeaderedContentControl Header="{DynamicResource T.Settings.Reverse}" Tag="{DynamicResource T.Settings.Reverse.Detail}" Style="{StaticResource Row}">
+                            <CheckBox AutomationProperties.Name="{DynamicResource T.Settings.Reverse}" IsChecked="{Binding ReverseOrder}" Style="{StaticResource Switch}" />
+                        </HeaderedContentControl>
+                        <HeaderedContentControl Header="{DynamicResource T.Settings.Record}" Tag="{DynamicResource T.Settings.Record.Detail}" Style="{StaticResource Row}">
+                            <CheckBox AutomationProperties.Name="{DynamicResource T.Settings.Record}" IsChecked="{Binding SplitTlsRecord}" Style="{StaticResource Switch}" />
+                        </HeaderedContentControl>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+            <TextBlock Margin="0,20,0,8" Style="{StaticResource Heading}" Text="{DynamicResource T.Settings.About}" />
+            <Border Padding="20,8" Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Margin="0,8,0,2" FontWeight="SemiBold" Text="{Binding Version, StringFormat=MnknDPI {0}}" />
+                    <TextBlock Margin="0,0,0,8" Style="{StaticResource Quiet}" Text="{DynamicResource T.Settings.About.Text}" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

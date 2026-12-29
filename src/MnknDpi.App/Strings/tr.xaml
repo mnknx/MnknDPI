@@ -1,0 +1,123 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:s="clr-namespace:System;assembly=System.Runtime">
+    <s:String x:Key="T.Nav.Home">Ana sayfa</s:String>
+    <s:String x:Key="T.Nav.Sites">Siteler</s:String>
+    <s:String x:Key="T.Nav.Activity">Etkinlik</s:String>
+    <s:String x:Key="T.Nav.Settings">Ayarlar</s:String>
+    <s:String x:Key="T.Window.Minimize">Simge durumuna küçült</s:String>
+    <s:String x:Key="T.Window.Maximize">Ekranı kapla</s:String>
+    <s:String x:Key="T.Window.Close">Kapat</s:String>
+
+    <s:String x:Key="T.Status.On">Açık</s:String>
+    <s:String x:Key="T.Status.Off">Kapalı</s:String>
+    <s:String x:Key="T.Status.Busy">Bir saniye…</s:String>
+    <s:String x:Key="T.Status.On.Detail">Siteler MnknDPI üzerinden açılıyor. Açılmayan bir sayfa varsa yenile.</s:String>
+    <s:String x:Key="T.Status.Off.Detail">Engellenen siteleri açmak için anahtarı çevir.</s:String>
+    <s:String x:Key="T.Status.Toggle">MnknDPI'ı aç veya kapat</s:String>
+
+    <s:String x:Key="T.Stats.Connections">İşlenen bağlantı</s:String>
+    <s:String x:Key="T.Stats.Dns">Şifreli DNS sorgusu</s:String>
+    <s:String x:Key="T.Stats.Retries">Kesilip yeniden denenen</s:String>
+    <s:String x:Key="T.Stats.Uptime">Açık kalma süresi</s:String>
+
+    <s:String x:Key="T.Profile.Header">Yöntem</s:String>
+    <s:String x:Key="T.Profile.Auto">Otomatik</s:String>
+    <s:String x:Key="T.Profile.Auto.Detail">Her site için çalışan yöntemi kendisi bulur.</s:String>
+    <s:String x:Key="T.Profile.Light">Hafif</s:String>
+    <s:String x:Key="T.Profile.Light.Detail">İstekleri böler. En hızlı seçenek.</s:String>
+    <s:String x:Key="T.Profile.Balanced">Dengeli</s:String>
+    <s:String x:Key="T.Profile.Balanced.Detail">Böler, parçaları ters sırada ulaştırır.</s:String>
+    <s:String x:Key="T.Profile.Records">Kayıt bölme</s:String>
+    <s:String x:Key="T.Profile.Records.Detail">Parçaları birleştiren filtreler için.</s:String>
+    <s:String x:Key="T.Profile.Strong">Güçlü</s:String>
+    <s:String x:Key="T.Profile.Strong.Detail">Hepsini birlikte kullanır. Bazı siteler bozulabilir.</s:String>
+    <s:String x:Key="T.Profile.Custom">Özel</s:String>
+    <s:String x:Key="T.Profile.Custom.Detail">Ayarlar sayfasındaki değerlerini kullanır.</s:String>
+
+    <s:String x:Key="T.Finder.Header">Hangisi bende çalışır?</s:String>
+    <s:String x:Key="T.Finder.Intro">Açılmayan bir site yaz. Yöntemleri sırayla dener, çalışan ilkini seçeriz.</s:String>
+    <s:String x:Key="T.Finder.Site">Denenecek site</s:String>
+    <s:String x:Key="T.Finder.Start">Yöntem bul</s:String>
+    <s:String x:Key="T.Finder.Cancel">Vazgeç</s:String>
+    <s:String x:Key="T.Finder.Baseline">MnknDPI olmadan</s:String>
+    <s:String x:Key="T.Finder.Confirmation">Son kontrol: tekrar MnknDPI olmadan</s:String>
+    <s:String x:Key="T.Finder.InvalidSite">Geçerli bir site adresi yaz, örneğin discord.com.</s:String>
+    <s:String x:Key="T.Finder.AlreadyReachable">{0} zaten engelsiz açılıyor. Engellenen başka bir site dene.</s:String>
+    <s:String x:Key="T.Finder.Found">“{0}” çalışıyor. Seçildi ve açıldı.</s:String>
+    <s:String x:Key="T.Finder.Unstable">{0} MnknDPI olmadan da bazen açılıyor. Bağlantın dalgalı olabilir; hiçbir şeyi değiştirmedik. Biraz sonra tekrar dene.</s:String>
+    <s:String x:Key="T.Finder.SiteError">Siteye ulaşıldı ama site {0} hatası verdi. Tarayıcıda da hata görürsen bu, engelden değil sitenin kendisinden kaynaklanıyor.</s:String>
+    <s:String x:Key="T.Finder.NotFound">Hiçbir yöntem {0} sitesini açamadı. Ayarlar'dan başka bir DNS seçip tekrar dene.</s:String>
+
+    <s:String x:Key="T.Sites.Intro">MnknDPI hangi sitelerde devreye girsin?</s:String>
+    <s:String x:Key="T.Sites.All">Tüm siteler</s:String>
+    <s:String x:Key="T.Sites.All.Detail">Liste tutman gerekmez.</s:String>
+    <s:String x:Key="T.Sites.OnlyListed">Sadece listemdekiler</s:String>
+    <s:String x:Key="T.Sites.OnlyListed.Detail">Diğer sitelere dokunulmaz.</s:String>
+    <s:String x:Key="T.Sites.AllExceptListed">Listemdekiler hariç</s:String>
+    <s:String x:Key="T.Sites.AllExceptListed.Detail">Sorun çıkaran siteler için.</s:String>
+    <s:String x:Key="T.Sites.List">Listem</s:String>
+    <s:String x:Key="T.Sites.Input">Eklenecek site</s:String>
+    <s:String x:Key="T.Sites.Add">Ekle</s:String>
+    <s:String x:Key="T.Sites.Remove">Listeden çıkar</s:String>
+    <s:String x:Key="T.Sites.Invalid">Bu bir site adresine benzemiyor. Örnek: discord.com</s:String>
+    <s:String x:Key="T.Sites.Hint">Alt alan adları kendiliğinden dahildir: discord.com, cdn.discord.com'u da kapsar.</s:String>
+    <s:String x:Key="T.Sites.Empty">Listen boş. Yukarıya bir site yazıp ekle.</s:String>
+
+    <s:String x:Key="T.Activity.Intro">MnknDPI'ın son işlediği siteler. Bu liste diske yazılmaz, program kapanınca silinir.</s:String>
+    <s:String x:Key="T.Activity.Clear">Temizle</s:String>
+    <s:String x:Key="T.Activity.Empty">Henüz bir şey yok. MnknDPI açıkken ziyaret ettiğin siteler burada görünür.</s:String>
+
+    <s:String x:Key="T.Settings.General">Genel</s:String>
+    <s:String x:Key="T.Settings.Startup">Windows ile başlat</s:String>
+    <s:String x:Key="T.Settings.Startup.Detail">Oturum açtığında arka planda çalışmaya başlar.</s:String>
+    <s:String x:Key="T.Settings.Connect">Program açılınca devreye gir</s:String>
+    <s:String x:Key="T.Settings.Connect.Detail">Anahtarı her seferinde çevirmen gerekmez.</s:String>
+    <s:String x:Key="T.Settings.Tray">Kapatınca arka planda kal</s:String>
+    <s:String x:Key="T.Settings.Tray.Detail">MnknDPI açıkken pencereyi kapatmak onu durdurmaz.</s:String>
+    <s:String x:Key="T.Settings.Theme">Görünüm</s:String>
+    <s:String x:Key="T.Settings.Language">Dil</s:String>
+    <s:String x:Key="T.Settings.Network">Ağ</s:String>
+    <s:String x:Key="T.Settings.Dns">DNS sunucusu</s:String>
+    <s:String x:Key="T.Settings.Dns.Detail">Site adlarını sağlayıcın yerine bu sunucuya, şifreli olarak sorar.</s:String>
+    <s:String x:Key="T.Settings.Custom">Özel yöntem</s:String>
+    <s:String x:Key="T.Settings.Custom.Detail">Yalnızca “Özel” yöntem seçiliyken kullanılır.</s:String>
+    <s:String x:Key="T.Settings.Custom.Use">Özel yöntemi kullan</s:String>
+    <s:String x:Key="T.Settings.Split">İlk bölme noktası (bayt)</s:String>
+    <s:String x:Key="T.Settings.Split.Detail">0 yazarsan bu bölme kapanır.</s:String>
+    <s:String x:Key="T.Settings.SplitHost">Site adının ortasından böl</s:String>
+    <s:String x:Key="T.Settings.Reverse">Parçaları ters sırada ulaştır</s:String>
+    <s:String x:Key="T.Settings.Reverse.Detail">İlk parçalar yolda kaybolur, Windows onları yeniden gönderir.</s:String>
+    <s:String x:Key="T.Settings.Record">TLS kaydını böl</s:String>
+    <s:String x:Key="T.Settings.Record.Detail">Ağ parçalarını birleştiren filtrelere karşı.</s:String>
+    <s:String x:Key="T.Settings.About">Hakkında</s:String>
+    <s:String x:Key="T.Settings.About.Text">Açık kaynak, MIT lisanslı. MnknDPI trafiğini şifrelemez ve IP adresini gizlemez; bir VPN değildir.</s:String>
+
+    <s:String x:Key="T.Theme.System">Windows ile aynı</s:String>
+    <s:String x:Key="T.Theme.Light">Açık</s:String>
+    <s:String x:Key="T.Theme.Dark">Koyu</s:String>
+    <s:String x:Key="T.Language.System">Windows ile aynı</s:String>
+    <s:String x:Key="T.Language.Turkish">Türkçe</s:String>
+    <s:String x:Key="T.Language.English">English</s:String>
+
+    <s:String x:Key="T.Dns.cloudflare">Cloudflare</s:String>
+    <s:String x:Key="T.Dns.cloudflare.Detail">Hızlı, dünya genelinde yaygın</s:String>
+    <s:String x:Key="T.Dns.quad9">Quad9</s:String>
+    <s:String x:Key="T.Dns.quad9.Detail">İsviçre merkezli vakıf, zararlı siteleri engeller</s:String>
+    <s:String x:Key="T.Dns.google">Google</s:String>
+    <s:String x:Key="T.Dns.google.Detail">ABD</s:String>
+    <s:String x:Key="T.Dns.adguard">AdGuard DNS</s:String>
+    <s:String x:Key="T.Dns.adguard.Detail">Reklamları da engeller</s:String>
+    <s:String x:Key="T.Dns.none">Değiştirme</s:String>
+    <s:String x:Key="T.Dns.none.Detail">Windows'taki DNS ayarını kullan</s:String>
+
+    <s:String x:Key="T.Error.PortUnavailable">Bilgisayarda bir bağlantı noktası açılamadı. Güvenlik duvarını veya antivirüsünü kontrol et.</s:String>
+    <s:String x:Key="T.Error.SettingRejected">Windows vekil sunucu ayarını değiştirmeye izin vermedi. Ayar bir kurum veya güvenlik yazılımı tarafından kilitlenmiş olabilir.</s:String>
+    <s:String x:Key="T.Error.HeldBack">Bu bilgisayardaki bir güvenlik yazılımı, böldüğümüz istekleri yola çıkmadan birleştiriyor. Bu yüzden yalnızca DNS ile engellenen siteler açılabilir. Antivirüsünde MnknDPI.exe için ağ trafiği taramasını kapatırsan bölme de çalışır.</s:String>
+    <s:String x:Key="T.Error.Dismiss">Kapat</s:String>
+    <s:String x:Key="T.Error.AlreadyRunning">MnknDPI zaten çalışıyor. Saatin yanındaki simgesinden açabilirsin.</s:String>
+
+    <s:String x:Key="T.Tray.Open">MnknDPI'ı göster</s:String>
+    <s:String x:Key="T.Tray.TurnOn">Aç</s:String>
+    <s:String x:Key="T.Tray.TurnOff">Kapat</s:String>
+    <s:String x:Key="T.Tray.Exit">Çıkış</s:String>
+    <s:String x:Key="T.Tray.Hint">MnknDPI arka planda çalışmaya devam ediyor. Durdurmak için bu simgeye sağ tıkla.</s:String>
+</ResourceDictionary>

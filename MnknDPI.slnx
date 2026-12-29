@@ -1,0 +1,8 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+  </Configurations>
+  <Project Path="src/MnknDpi.App/MnknDpi.App.csproj" />
+  <Project Path="src/MnknDpi.Core/MnknDpi.Core.csproj" />
+  <Project Path="tests/MnknDpi.Core.Tests/MnknDpi.Core.Tests.csproj" />
+</Solution>

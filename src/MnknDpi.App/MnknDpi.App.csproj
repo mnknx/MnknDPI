@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <AssemblyName>MnknDPI</AssemblyName>
+    <RootNamespace>MnknDpi.App</RootNamespace>
+    <StartupObject>MnknDpi.App.Program</StartupObject>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
+    <Description>Opens sites blocked by deep packet inspection</Description>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <!-- The manifest declares DPI awareness because the app is WPF; the analyzer assumes WinForms. -->
+    <NoWarn>$(NoWarn);WFO0003</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- WinForms is only used for the tray icon. -->
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+    <Resource Include="Assets\*.ico" />
+    <ProjectReference Include="..\MnknDpi.Core\MnknDpi.Core.csproj" />
+  </ItemGroup>
+</Project>

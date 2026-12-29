@@ -1,4 +1,6 @@
 using System.Net;
+using System.Runtime.InteropServices;
+using System.Runtime.InteropServices.ComTypes;
 using System.Runtime.Versioning;
 using MnknDpi.Core.Platform;
 
@@ -53,12 +55,12 @@ public sealed class ProgramsTests : IDisposable
     public async Task WindowsShortcutsAreFoundAndOpenedWithTheProxy()
     {
         var system = Environment.GetFolderPath(Environment.SpecialFolder.System);
-        var program = Path.Combine(_folder, "Örnek programı.exe");
+        var program = Path.Combine(_folder, "Örnek программа.exe");
         File.Copy(Path.Combine(system, "cmd.exe"), program);
         var output = Path.Combine(_folder, "output.txt");
         var menu = Path.Combine(_folder, "menu", "Sub");
         Directory.CreateDirectory(menu);
-        CreateShortcut(Path.Combine(menu, "Örnek.lnk"), program, $"/d /c (set & cd & echo end) > \"{output}\"");
+        CreateShortcut(Path.Combine(menu, "Örnek игра.lnk"), program, $"/d /c (set & cd & echo end) > \"{output}\"");
         CreateShortcut(Path.Combine(menu, "Uninstall Örnek.lnk"), program, "");
         CreateShortcut(Path.Combine(menu, "Gone.lnk"), Path.Combine(_folder, "gone.exe"), "");
         CreateShortcut(Path.Combine(menu, "System tool.lnk"), Path.Combine(system, "cmd.exe"), "");
@@ -67,9 +69,9 @@ public sealed class ProgramsTests : IDisposable
 
         var catalog = new WindowsPrograms([(Path.Combine(_folder, "menu"), true)]);
         var entry = Assert.Single(catalog.FindInstalled());
-        Assert.Equal("Örnek", entry.Name);
+        Assert.Equal("Örnek игра", entry.Name);
         Assert.Equal(entry, catalog.Describe(entry.Path));
-        Assert.Equal("Örnek programı", catalog.Describe(program)?.Name);
+        Assert.Equal("Örnek программа", catalog.Describe(program)?.Name);
         Assert.Null(catalog.Describe(Path.Combine(_folder, "text.txt")));
 
         Assert.Equal(ProgramStart.Started, catalog.Open(entry.Path, Proxy));
@@ -85,15 +87,43 @@ public sealed class ProgramsTests : IDisposable
         string CopyText(string name) => Write(name, "This is not a program.");
     }
 
+    /// <summary>WScript.Shell would be shorter, but only accepts letters of the language that Windows is set to.</summary>
     [SupportedOSPlatform("windows")]
     private static void CreateShortcut(string path, string target, string arguments)
     {
-        dynamic shell = Activator.CreateInstance(Type.GetTypeFromProgID("WScript.Shell")!)!;
-        var shortcut = shell.CreateShortcut(path);
-        shortcut.TargetPath = target;
-        shortcut.Arguments = arguments;
-        shortcut.WorkingDirectory = Path.GetDirectoryName(target);
-        shortcut.Save();
+        var link = (IShellLink)new ShellLink();
+        link.SetPath(target);
+        link.SetArguments(arguments);
+        link.SetWorkingDirectory(Path.GetDirectoryName(target)!);
+        ((IPersistFile)link).Save(path, true);
+        Marshal.ReleaseComObject(link);
+    }
+
+    [ComImport, Guid("00021401-0000-0000-C000-000000000046")]
+    private class ShellLink;
+
+    // The order matters; what is not used has no parameters.
+    [ComImport, Guid("000214F9-0000-0000-C000-000000000046"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
+    private interface IShellLink
+    {
+        void GetPath();
+        void GetIDList();
+        void SetIDList();
+        void GetDescription();
+        void SetDescription();
+        void GetWorkingDirectory();
+        void SetWorkingDirectory([MarshalAs(UnmanagedType.LPWStr)] string folder);
+        void GetArguments();
+        void SetArguments([MarshalAs(UnmanagedType.LPWStr)] string arguments);
+        void GetHotkey();
+        void SetHotkey();
+        void GetShowCmd();
+        void SetShowCmd();
+        void GetIconLocation();
+        void SetIconLocation();
+        void SetRelativePath();
+        void Resolve();
+        void SetPath([MarshalAs(UnmanagedType.LPWStr)] string file);
     }
 
     [WindowsFact]

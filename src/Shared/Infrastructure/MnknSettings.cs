@@ -3,6 +3,7 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using MnknDpi.Core.Dns;
 using MnknDpi.Core.Engine;
+using MnknDpi.Core.Platform;
 
 namespace MnknDpi.App.Infrastructure;
 
@@ -20,6 +21,7 @@ public sealed class MnknSettings
     public string Dns { get; set; } = DnsPresets.Default;
     public SiteMode SiteMode { get; set; } = SiteMode.All;
     public List<string> Sites { get; set; } = [];
+    public List<ProgramEntry> Programs { get; set; } = [];
     public string TestSite { get; set; } = "discord.com";
 
     // Used by ProfileId.Custom only.

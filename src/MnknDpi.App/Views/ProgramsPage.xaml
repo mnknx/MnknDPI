@@ -1,0 +1,121 @@
+<UserControl x:Class="MnknDpi.App.Views.ProgramsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:v="clr-namespace:MnknDpi.App.Views">
+    <DockPanel MaxWidth="900" Margin="12,8,24,24">
+        <StackPanel Margin="0,0,0,12" DockPanel.Dock="Top">
+            <TextBlock Style="{StaticResource PageTitle}" Text="{DynamicResource T.Nav.Programs}" />
+            <TextBlock Style="{StaticResource Quiet}" Text="{DynamicResource T.Programs.Intro}" />
+        </StackPanel>
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition />
+                <ColumnDefinition Width="12" />
+                <ColumnDefinition />
+            </Grid.ColumnDefinitions>
+
+            <!-- Added programs -->
+            <Border Style="{StaticResource Card}">
+                <DockPanel>
+                    <TextBlock Margin="0,0,0,10" DockPanel.Dock="Top" Style="{StaticResource Heading}" Text="{DynamicResource T.Programs.List}" />
+                    <TextBlock Margin="0,12,0,0" DockPanel.Dock="Bottom" Style="{StaticResource Quiet}" Text="{DynamicResource T.Programs.Hint}" />
+                    <TextBlock Margin="0,12,0,0" AutomationProperties.LiveSetting="Polite" DockPanel.Dock="Bottom" Text="{Binding Message}">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="TextWrapping" Value="Wrap" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding Message}" Value="{x:Null}">
+                                        <Setter Property="Visibility" Value="Collapsed" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                    <Grid>
+                        <ScrollViewer Focusable="False" VerticalScrollBarVisibility="Auto">
+                            <v:EntryList Focusable="False" ItemsSource="{Binding Programs}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Padding="0,6" BorderBrush="{DynamicResource Line}" BorderThickness="0,1,0,0">
+                                            <DockPanel>
+                                                <Button AutomationProperties.HelpText="{Binding Name}" AutomationProperties.Name="{DynamicResource T.Programs.Remove}" Command="{Binding DataContext.RemoveCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}" CommandParameter="{Binding}" Content="&#xE74D;" DockPanel.Dock="Right" Style="{StaticResource IconButton}" />
+                                                <Button Margin="8,0,4,0" Padding="16,6" AutomationProperties.HelpText="{Binding Name}" Command="{Binding DataContext.OpenCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}" CommandParameter="{Binding}" Content="{DynamicResource T.Programs.Open}" DockPanel.Dock="Right" Style="{StaticResource AccentButton}" />
+                                                <TextBlock VerticalAlignment="Center" Text="{Binding Name}" TextTrimming="CharacterEllipsis" ToolTip="{Binding Path}" />
+                                            </DockPanel>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </v:EntryList>
+                        </ScrollViewer>
+                        <TextBlock Text="{DynamicResource T.Programs.Empty}">
+                            <TextBlock.Style>
+                                <Style BasedOn="{StaticResource Quiet}" TargetType="TextBlock">
+                                    <Setter Property="Visibility" Value="Collapsed" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding Programs.Count}" Value="0">
+                                            <Setter Property="Visibility" Value="Visible" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                    </Grid>
+                </DockPanel>
+            </Border>
+
+            <!-- Installed programs -->
+            <Border Grid.Column="2" Style="{StaticResource Card}">
+                <DockPanel>
+                    <TextBlock Margin="0,0,0,10" DockPanel.Dock="Top" Style="{StaticResource Heading}" Text="{DynamicResource T.Programs.Available}" />
+                    <DockPanel DockPanel.Dock="Top">
+                        <Button Margin="8,0,0,0" Click="OnBrowse" Content="{DynamicResource T.Programs.Browse}" DockPanel.Dock="Right" Style="{StaticResource PlainButton}" />
+                        <Grid>
+                            <TextBox AutomationProperties.Name="{DynamicResource T.Programs.Search}" Text="{Binding Search, UpdateSourceTrigger=PropertyChanged}" />
+                            <TextBlock Margin="12,0" VerticalAlignment="Center" IsHitTestVisible="False" Text="{DynamicResource T.Programs.Search}" TextTrimming="CharacterEllipsis">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="Foreground" Value="{DynamicResource Muted}" />
+                                        <Setter Property="Visibility" Value="Collapsed" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding Search}" Value="">
+                                                <Setter Property="Visibility" Value="Visible" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                        </Grid>
+                    </DockPanel>
+                    <Grid Margin="0,12,0,0">
+                        <ScrollViewer Focusable="False" VerticalScrollBarVisibility="Auto">
+                            <v:EntryList Focusable="False" ItemsSource="{Binding Available}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Padding="0,6" BorderBrush="{DynamicResource Line}" BorderThickness="0,1,0,0">
+                                            <DockPanel>
+                                                <Button Margin="8,0,4,0" Padding="12,6" AutomationProperties.HelpText="{Binding Name}" Command="{Binding DataContext.AddCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}" CommandParameter="{Binding}" Content="{DynamicResource T.Programs.Add}" DockPanel.Dock="Right" Style="{StaticResource PlainButton}" />
+                                                <TextBlock VerticalAlignment="Center" Text="{Binding Name}" TextTrimming="CharacterEllipsis" ToolTip="{Binding Path}" />
+                                            </DockPanel>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </v:EntryList>
+                        </ScrollViewer>
+                        <TextBlock Text="{DynamicResource T.Programs.NothingFound}">
+                            <TextBlock.Style>
+                                <Style BasedOn="{StaticResource Quiet}" TargetType="TextBlock">
+                                    <Setter Property="Visibility" Value="Collapsed" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsNothingFound}" Value="True">
+                                            <Setter Property="Visibility" Value="Visible" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                    </Grid>
+                </DockPanel>
+            </Border>
+        </Grid>
+    </DockPanel>
+</UserControl>

@@ -9,7 +9,11 @@
     <s:String x:Key="T.Settings.Address.Copy">Kopyala</s:String>
     <s:String x:Key="T.Dns.none.Detail">Sistemdeki DNS ayarını kullan</s:String>
     <s:String x:Key="T.Error.SettingRejected">Masaüstü, vekil sunucu ayarını değiştirmeye izin vermedi. Ayar bir kurum tarafından kilitlenmiş olabilir.</s:String>
-    <s:String x:Key="T.Error.ManualSetup">MnknDPI açık, ama bu masaüstünde tarayıcıların uyduğu bir vekil ayarı yok. Ayarlar sayfasındaki adresi tarayıcına yaz.</s:String>
+    <s:String x:Key="T.Guide.Title">Son bir adım: tarayıcını bağla</s:String>
+    <s:String x:Key="T.Guide.Text">Bu masaüstünde bütün tarayıcıların uyduğu bir ayar yok. Tarayıcını tamamen kapat, sonra buradan aç:</s:String>
+    <s:String x:Key="T.Guide.NoBrowser">Yüklü bir tarayıcı bulunamadı. Aşağıdaki adresi tarayıcına elle yazabilirsin.</s:String>
+    <s:String x:Key="T.Guide.Manual">Elle ayarlamak istersen: Firefox'un ayarlarında “vekil” kelimesini ara ve çıkan düğmeye bas. “Otomatik vekil sunucu yapılandırma URL’si”ni seç ve şu adresi yapıştır:</s:String>
+    <s:String x:Key="T.Guide.Check">Bağlandığını Etkinlik sayfasından anlarsın: açtığın siteler orada görünür. Başka programlar için Programlar sayfasını kullan.</s:String>
     <s:String x:Key="T.Error.AlreadyRunning">MnknDPI zaten çalışıyor.</s:String>
     <s:String x:Key="T.Tray.Hint">MnknDPI arka planda çalışmaya devam ediyor. Pencereyi geri getirmek için programı yeniden aç.</s:String>
     <s:String x:Key="T.Console.On">MnknDPI açık. Vekil sunucu: {0}</s:String>

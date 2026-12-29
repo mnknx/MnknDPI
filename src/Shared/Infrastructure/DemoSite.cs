@@ -19,6 +19,9 @@ internal sealed class DemoSite : ISystemProxy
     private MnknEngine? _engine;
     private CancellationTokenSource? _visits;
 
+    /// <summary>Set XDG_CURRENT_DESKTOP to "none" to see the guide for desktops without a proxy setting.</summary>
+    public bool ReachesBrowsers => Environment.GetEnvironmentVariable("XDG_CURRENT_DESKTOP") != "none";
+
     public static MnknEngine CreateEngine()
     {
         var demo = new DemoSite();

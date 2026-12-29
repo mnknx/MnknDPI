@@ -9,7 +9,11 @@
     <s:String x:Key="T.Settings.Address.Copy">Копировать</s:String>
     <s:String x:Key="T.Dns.none.Detail">Использовать настройку DNS системы</s:String>
     <s:String x:Key="T.Error.SettingRejected">Рабочий стол не разрешил изменить настройку прокси. Возможно, её заблокировала ваша организация.</s:String>
-    <s:String x:Key="T.Error.ManualSetup">MnknDPI включён, но на этом рабочем столе нет настройки прокси, которой следуют браузеры. Укажите в браузере адрес со страницы настроек.</s:String>
+    <s:String x:Key="T.Guide.Title">Последний шаг: подключите браузер</s:String>
+    <s:String x:Key="T.Guide.Text">На этом рабочем столе нет настройки, которой следуют все браузеры. Полностью закройте браузер, затем откройте его здесь:</s:String>
+    <s:String x:Key="T.Guide.NoBrowser">Установленный браузер не найден. Вы можете сами указать адрес ниже в своём браузере.</s:String>
+    <s:String x:Key="T.Guide.Manual">Чтобы настроить вручную: найдите «прокси» в настройках Firefox и нажмите найденную кнопку. Выберите «URL автоматической настройки прокси» и вставьте этот адрес:</s:String>
+    <s:String x:Key="T.Guide.Check">Проверить можно на странице «Активность»: там появляются открытые сайты. Для других программ есть страница «Программы».</s:String>
     <s:String x:Key="T.Error.AlreadyRunning">MnknDPI уже запущен.</s:String>
     <s:String x:Key="T.Tray.Hint">MnknDPI продолжает работать в фоне. Чтобы вернуть окно, запустите программу ещё раз.</s:String>
     <s:String x:Key="T.Console.On">MnknDPI включён. Прокси: {0}</s:String>

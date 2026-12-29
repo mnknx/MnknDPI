@@ -9,7 +9,11 @@
     <s:String x:Key="T.Settings.Address.Copy">Copy</s:String>
     <s:String x:Key="T.Dns.none.Detail">Use the DNS setting of the system</s:String>
     <s:String x:Key="T.Error.SettingRejected">The desktop did not allow changing the proxy setting. Your organization may have locked it.</s:String>
-    <s:String x:Key="T.Error.ManualSetup">MnknDPI is on, but this desktop has no proxy setting that browsers follow. Enter the address from the Settings page in your browser.</s:String>
+    <s:String x:Key="T.Guide.Title">One last step: connect your browser</s:String>
+    <s:String x:Key="T.Guide.Text">This desktop has no setting that all browsers follow. Close your browser completely, then open it here:</s:String>
+    <s:String x:Key="T.Guide.NoBrowser">No installed browser was found. You can enter the address below in your browser yourself.</s:String>
+    <s:String x:Key="T.Guide.Manual">To set it up by hand: search for “proxy” in the settings of Firefox and press the button you find. Choose “Automatic proxy configuration URL” and paste this address:</s:String>
+    <s:String x:Key="T.Guide.Check">The Activity page tells you whether it works: the sites you open appear there. For other programs, use the Programs page.</s:String>
     <s:String x:Key="T.Error.AlreadyRunning">MnknDPI is already running.</s:String>
     <s:String x:Key="T.Tray.Hint">MnknDPI keeps running in the background. Open the app again to bring the window back.</s:String>
     <s:String x:Key="T.Console.On">MnknDPI is on. Proxy: {0}</s:String>

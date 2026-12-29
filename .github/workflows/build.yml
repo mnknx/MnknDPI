@@ -32,7 +32,7 @@ jobs:
         run: |
           dotnet build src/MnknDpi.Linux
           xvfb-run -a src/MnknDpi.Linux/bin/Debug/net10.0/mnkndpi --screenshots screenshots
-          test "$(ls screenshots | wc -l)" -eq 40
+          test "$(ls screenshots | wc -l)" -eq 48
       - uses: actions/upload-artifact@v4
         with:
           name: linux-screenshots

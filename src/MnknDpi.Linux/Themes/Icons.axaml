@@ -2,6 +2,7 @@
     <!-- Lines in a square of 18 units, drawn by Path.icon. Linux has no icon font to rely on. -->
     <StreamGeometry x:Key="IconHome">M2.5,8.5 L9,3 L15.5,8.5 M4,7.5 V15 H7.2 V10.8 H10.8 V15 H14 V7.5</StreamGeometry>
     <StreamGeometry x:Key="IconSites">M2,9 A7,7 0 1 1 16,9 A7,7 0 1 1 2,9 Z M2,9 H16 M9,2 C5.2,6 5.2,12 9,16 C12.8,12 12.8,6 9,2 Z</StreamGeometry>
+    <StreamGeometry x:Key="IconPrograms">M3,3 H7.5 V7.5 H3 Z M10.5,3 H15 V7.5 H10.5 Z M3,10.5 H7.5 V15 H3 Z M10.5,10.5 H15 V15 H10.5 Z</StreamGeometry>
     <StreamGeometry x:Key="IconActivity">M2,9 A7,7 0 1 1 16,9 A7,7 0 1 1 2,9 Z M9,5 V9 L11.8,10.8</StreamGeometry>
     <StreamGeometry x:Key="IconSettings">M2,5.5 H9 M13,5.5 H16 M9,5.5 A2,2 0 1 1 13,5.5 A2,2 0 1 1 9,5.5 Z M2,12.5 H5 M9,12.5 H16 M5,12.5 A2,2 0 1 1 9,12.5 A2,2 0 1 1 5,12.5 Z</StreamGeometry>
     <StreamGeometry x:Key="IconPower">M9,2 V8.5 M5.4,4.4 A6.2,6.2 0 1 0 12.6,4.4</StreamGeometry>

@@ -3,6 +3,7 @@ using MnknDpi.App.Infrastructure;
 using MnknDpi.App.ViewModels;
 using MnknDpi.App.Views;
 using MnknDpi.Core.Engine;
+using MnknDpi.Core.Platform;
 
 namespace MnknDpi.App;
 
@@ -40,7 +41,7 @@ public partial class App : Application
         _engine = CreateEngine();
 #endif
         _connection = new ConnectionViewModel(_engine, _store);
-        _main = new MainViewModel(_connection, new SitesViewModel(_store), new SettingsViewModel(_store));
+        _main = new MainViewModel(_connection, new SitesViewModel(_store), new ProgramsViewModel(_connection, _store, CreateCatalog(arguments)), new SettingsViewModel(_store));
 
 #if DEBUG
         if (arguments.ScreenshotFolder is { } folder)
@@ -67,6 +68,15 @@ public partial class App : Application
         // Brings the original proxy setting back if the last run ended without doing so.
         engine.Stop();
         return engine;
+    }
+
+    private static IProgramCatalog CreateCatalog(LaunchArguments arguments)
+    {
+#if DEBUG
+        if (arguments.Demo)
+            return new DemoPrograms();
+#endif
+        return new WindowsPrograms();
     }
 
     protected override void OnExit(ExitEventArgs e)

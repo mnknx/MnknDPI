@@ -13,6 +13,7 @@
             </StackPanel>
             <RadioButton Content="{DynamicResource T.Nav.Home}" DockPanel.Dock="Top" IsChecked="{Binding Page, Converter={x:Static v:PageConverter.Instance}, ConverterParameter={x:Static vm:Page.Home}}" Tag="{StaticResource IconHome}" Theme="{StaticResource NavItem}" />
             <RadioButton Content="{DynamicResource T.Nav.Sites}" DockPanel.Dock="Top" IsChecked="{Binding Page, Converter={x:Static v:PageConverter.Instance}, ConverterParameter={x:Static vm:Page.Sites}}" Tag="{StaticResource IconSites}" Theme="{StaticResource NavItem}" />
+            <RadioButton Content="{DynamicResource T.Nav.Programs}" DockPanel.Dock="Top" IsChecked="{Binding Page, Converter={x:Static v:PageConverter.Instance}, ConverterParameter={x:Static vm:Page.Programs}}" Tag="{StaticResource IconPrograms}" Theme="{StaticResource NavItem}" />
             <RadioButton Content="{DynamicResource T.Nav.Activity}" DockPanel.Dock="Top" IsChecked="{Binding Page, Converter={x:Static v:PageConverter.Instance}, ConverterParameter={x:Static vm:Page.Activity}}" Tag="{StaticResource IconActivity}" Theme="{StaticResource NavItem}" />
             <RadioButton Content="{DynamicResource T.Nav.Settings}" DockPanel.Dock="Bottom" IsChecked="{Binding Page, Converter={x:Static v:PageConverter.Instance}, ConverterParameter={x:Static vm:Page.Settings}}" Tag="{StaticResource IconSettings}" Theme="{StaticResource NavItem}" />
         </DockPanel>
@@ -23,6 +24,9 @@
             </Panel>
             <Panel IsVisible="{Binding Page, Converter={x:Static v:PageConverter.Instance}, ConverterParameter={x:Static vm:Page.Sites}}">
                 <v:SitesPage DataContext="{Binding Sites}" />
+            </Panel>
+            <Panel IsVisible="{Binding Page, Converter={x:Static v:PageConverter.Instance}, ConverterParameter={x:Static vm:Page.Programs}}">
+                <v:ProgramsPage DataContext="{Binding Programs}" />
             </Panel>
             <Panel IsVisible="{Binding Page, Converter={x:Static v:PageConverter.Instance}, ConverterParameter={x:Static vm:Page.Activity}}">
                 <v:ActivityPage DataContext="{Binding Connection}" />

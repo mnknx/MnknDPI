@@ -1,0 +1,35 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="MnknDpi.App.Views.BrowserGuide">
+    <!-- For desktops without a proxy setting that every browser follows. -->
+    <Border Classes="card" IsVisible="{Binding Connection.NeedsBrowserSetup, FallbackValue=False}">
+        <StackPanel>
+            <DockPanel>
+                <Button VerticalAlignment="Top" AutomationProperties.Name="{DynamicResource T.Error.Dismiss}" Command="{Binding Connection.DismissBrowserSetupCommand}" DockPanel.Dock="Right" Tag="{StaticResource IconCross}" Theme="{StaticResource IconButton}" />
+                <StackPanel Spacing="4">
+                    <TextBlock Classes="heading" Text="{DynamicResource T.Guide.Title}" />
+                    <TextBlock Text="{DynamicResource T.Guide.Text}" TextWrapping="Wrap" />
+                </StackPanel>
+            </DockPanel>
+            <ItemsControl Margin="0,12,0,0" ItemsSource="{Binding Programs.Browsers}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Padding="0,6" BorderBrush="{DynamicResource Line}" BorderThickness="0,1,0,0">
+                            <DockPanel>
+                                <Button Padding="16,6" AutomationProperties.HelpText="{Binding Name}" Command="{Binding $parent[ItemsControl].DataContext.Programs.OpenCommand}" CommandParameter="{Binding}" Content="{DynamicResource T.Programs.Open}" DockPanel.Dock="Right" Theme="{StaticResource AccentButton}" />
+                                <TextBlock VerticalAlignment="Center" Text="{Binding Name}" ToolTip.Tip="{Binding Path}" />
+                            </DockPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <TextBlock IsVisible="{Binding Programs.HasNoBrowser, FallbackValue=False}" Text="{DynamicResource T.Guide.NoBrowser}" TextWrapping="Wrap" />
+            <TextBlock Margin="0,8,0,0" AutomationProperties.LiveSetting="Polite" IsVisible="{Binding Programs.Message, Converter={x:Static ObjectConverters.IsNotNull}, FallbackValue=False}" Text="{Binding Programs.Message}" TextWrapping="Wrap" />
+            <TextBlock Margin="0,12,0,0" Classes="quiet" Text="{DynamicResource T.Guide.Check}" />
+            <TextBlock Margin="0,12,0,4" Classes="quiet" Text="{DynamicResource T.Guide.Manual}" />
+            <DockPanel>
+                <Button Click="OnCopyAddress" Content="{DynamicResource T.Settings.Address.Copy}" DockPanel.Dock="Right" Theme="{StaticResource PlainButton}" />
+                <SelectableTextBlock Name="Address" VerticalAlignment="Center" Text="{Binding Connection.ScriptAddress}" />
+            </DockPanel>
+        </StackPanel>
+    </Border>
+</UserControl>

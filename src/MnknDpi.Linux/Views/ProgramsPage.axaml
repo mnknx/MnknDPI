@@ -1,0 +1,71 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="MnknDpi.App.Views.ProgramsPage">
+    <DockPanel MaxWidth="900" Margin="12,8,24,24">
+        <StackPanel Margin="0,0,0,12" DockPanel.Dock="Top">
+            <TextBlock Classes="title" Text="{DynamicResource T.Nav.Programs}" />
+            <TextBlock Classes="quiet" Text="{DynamicResource T.Programs.Intro}" />
+        </StackPanel>
+
+        <Grid ColumnDefinitions="*,12,*">
+            <!-- Added programs -->
+            <Border Classes="card">
+                <DockPanel>
+                    <TextBlock Margin="0,0,0,10" Classes="heading" DockPanel.Dock="Top" Text="{DynamicResource T.Programs.List}" />
+                    <TextBlock Margin="0,12,0,0" Classes="quiet" DockPanel.Dock="Bottom" Text="{DynamicResource T.Programs.Hint}" />
+                    <TextBlock Margin="0,12,0,0" AutomationProperties.LiveSetting="Polite" DockPanel.Dock="Bottom" IsVisible="{Binding Message, Converter={x:Static ObjectConverters.IsNotNull}}" Text="{Binding Message}" TextWrapping="Wrap" />
+                    <Panel>
+                        <ScrollViewer>
+                            <ItemsControl ItemsSource="{Binding Programs}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Padding="0,6" BorderBrush="{DynamicResource Line}" BorderThickness="0,1,0,0">
+                                            <DockPanel>
+                                                <Button AutomationProperties.HelpText="{Binding Name}" AutomationProperties.Name="{DynamicResource T.Programs.Remove}" Command="{Binding $parent[ItemsControl].DataContext.RemoveCommand}" CommandParameter="{Binding}" DockPanel.Dock="Right" Tag="{StaticResource IconRemove}" Theme="{StaticResource IconButton}" />
+                                                <Button Margin="8,0,4,0" Padding="16,6" AutomationProperties.HelpText="{Binding Name}" Command="{Binding $parent[ItemsControl].DataContext.OpenCommand}" CommandParameter="{Binding}" Content="{DynamicResource T.Programs.Open}" DockPanel.Dock="Right" Theme="{StaticResource AccentButton}" />
+                                                <TextBlock VerticalAlignment="Center" Text="{Binding Name}" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" ToolTip.Tip="{Binding Path}" />
+                                            </DockPanel>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </ScrollViewer>
+                        <TextBlock Classes="quiet" IsVisible="{Binding !Programs.Count}" Text="{DynamicResource T.Programs.Empty}" />
+                    </Panel>
+                </DockPanel>
+            </Border>
+
+            <!-- Installed programs -->
+            <Border Grid.Column="2" Classes="card">
+                <DockPanel>
+                    <TextBlock Margin="0,0,0,10" Classes="heading" DockPanel.Dock="Top" Text="{DynamicResource T.Programs.Available}" />
+                    <DockPanel DockPanel.Dock="Top">
+                        <Button Margin="8,0,0,0" Click="OnBrowse" Content="{DynamicResource T.Programs.Browse}" DockPanel.Dock="Right" Theme="{StaticResource PlainButton}" />
+                        <TextBox AutomationProperties.Name="{DynamicResource T.Programs.Search}" Text="{Binding Search}" Watermark="{DynamicResource T.Programs.Search}" />
+                    </DockPanel>
+                    <Panel Margin="0,12,0,0">
+                        <ScrollViewer>
+                            <ItemsControl ItemsSource="{Binding Available}">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <VirtualizingStackPanel />
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Padding="0,6" BorderBrush="{DynamicResource Line}" BorderThickness="0,1,0,0">
+                                            <DockPanel>
+                                                <Button Margin="8,0,4,0" Padding="12,6" AutomationProperties.HelpText="{Binding Name}" Command="{Binding $parent[ItemsControl].DataContext.AddCommand}" CommandParameter="{Binding}" Content="{DynamicResource T.Programs.Add}" DockPanel.Dock="Right" Theme="{StaticResource PlainButton}" />
+                                                <TextBlock VerticalAlignment="Center" Text="{Binding Name}" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" ToolTip.Tip="{Binding Path}" />
+                                            </DockPanel>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </ScrollViewer>
+                        <TextBlock Classes="quiet" IsVisible="{Binding IsNothingFound}" Text="{DynamicResource T.Programs.NothingFound}" />
+                    </Panel>
+                </DockPanel>
+            </Border>
+        </Grid>
+    </DockPanel>
+</UserControl>

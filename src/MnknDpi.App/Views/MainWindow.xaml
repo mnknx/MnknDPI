@@ -49,6 +49,7 @@
                 </StackPanel>
                 <RadioButton DockPanel.Dock="Top" Content="{DynamicResource T.Nav.Home}" IsChecked="{v:PageIs Home}" Style="{StaticResource NavItem}" Tag="&#xE80F;" />
                 <RadioButton DockPanel.Dock="Top" Content="{DynamicResource T.Nav.Sites}" IsChecked="{v:PageIs Sites}" Style="{StaticResource NavItem}" Tag="&#xE774;" />
+                <RadioButton DockPanel.Dock="Top" Content="{DynamicResource T.Nav.Programs}" IsChecked="{v:PageIs Programs}" Style="{StaticResource NavItem}" Tag="&#xE71D;" />
                 <RadioButton DockPanel.Dock="Top" Content="{DynamicResource T.Nav.Activity}" IsChecked="{v:PageIs Activity}" Style="{StaticResource NavItem}" Tag="&#xE81C;" />
                 <RadioButton DockPanel.Dock="Bottom" Content="{DynamicResource T.Nav.Settings}" IsChecked="{v:PageIs Settings}" Style="{StaticResource NavItem}" Tag="&#xE713;" />
             </DockPanel>
@@ -56,6 +57,7 @@
             <Grid Grid.Row="1" Grid.Column="1">
                 <v:HomePage DataContext="{Binding Connection}" Visibility="{v:PageVisibility Home}" />
                 <v:SitesPage DataContext="{Binding Sites}" Visibility="{v:PageVisibility Sites}" />
+                <v:ProgramsPage DataContext="{Binding Programs}" Visibility="{v:PageVisibility Programs}" />
                 <v:ActivityPage DataContext="{Binding Connection}" Visibility="{v:PageVisibility Activity}" />
                 <v:SettingsPage DataContext="{Binding Settings}" Visibility="{v:PageVisibility Settings}" />
             </Grid>

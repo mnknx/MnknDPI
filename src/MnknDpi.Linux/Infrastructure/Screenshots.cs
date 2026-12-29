@@ -5,6 +5,7 @@ using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Media.Imaging;
 using MnknDpi.App.ViewModels;
 using MnknDpi.App.Views;
+using MnknDpi.Core.Platform;
 
 namespace MnknDpi.App.Infrastructure;
 
@@ -16,6 +17,8 @@ internal static class Screenshots
         Directory.CreateDirectory(folder);
         var window = new MainWindow { DataContext = main, ShowInTaskbar = false };
         window.Show();
+        foreach (var program in new[] { "Roblox Player", "Steam" })
+            main.Programs.AddCommand.Execute(new ProgramEntry(program, program));
         foreach (var (language, _) in Texts.Languages)
         {
             Texts.Apply(language);
@@ -27,7 +30,7 @@ internal static class Screenshots
                 await main.Connection.TurnOnAsync();
                 await Task.Delay(1500);
                 await SaveAsync($"home-on-{theme}-{language}");
-                foreach (var page in new[] { Page.Sites, Page.Activity, Page.Settings })
+                foreach (var page in new[] { Page.Sites, Page.Programs, Page.Activity, Page.Settings })
                 {
                     main.Page = page;
                     await SaveAsync($"{page}-{theme}-{language}");

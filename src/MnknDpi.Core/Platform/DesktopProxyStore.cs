@@ -33,7 +33,7 @@ internal sealed record ProxyValues(string? Mode, string? Script);
 internal sealed class GnomeProxyStore(RunCommand run) : DesktopProxyStore
 {
     private const string Schema = "org.gnome.system.proxy", ModeKey = "mode", ScriptKey = "autoconfig-url";
-    private static readonly string[] Desktops = ["GNOME", "Unity", "X-Cinnamon", "Cinnamon", "Pantheon", "Deepin", "UKUI", "Budgie"];
+    private static readonly string[] Desktops = ["GNOME", "Unity", "X-Cinnamon", "Cinnamon", "Pantheon", "Deepin", "UKUI", "Budgie", "COSMIC"];
 
     public override string Name => "gnome";
     public override bool IsAvailable => run("gsettings", "get", Schema, ModeKey) is not null;

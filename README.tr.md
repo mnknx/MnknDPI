@@ -12,6 +12,7 @@ Windows ve Linux için, sitelerin derin paket incelemesi (DPI) veya DNS ile enge
 - **Yöntemi kendisi bulur.** Bağlantı kesilirse sıradaki yöntemi dener, işe yarayanı o site için hatırlar.
 - **DNS sorgularını şifreler** (DNS over HTTPS). Sağlayıcın yanlış adresle yanıt veremez.
 - **Hangi sitelerde çalışacağını sen seçersin:** tüm siteler, sadece listendekiler veya listendekiler hariç.
+- **Programları kendi üzerinden açar.** Bazı programlar sistemin vekil ayarına uymaz. Onları Programlar sayfasından aç.
 - **Tepside çalışır**, istersen bilgisayarla birlikte başlar. Açık ve koyu tema. Türkçe, İngilizce, Almanca ve Rusça; dil, sisteminle aynı seçilir.
 
 ## Kurulum
@@ -35,9 +36,19 @@ Windows ve Linux için, sitelerin derin paket incelemesi (DPI) veya DNS ile enge
 
 ## Neleri kapsar?
 
-Sistemin vekil sunucu ayarını kullanan programlarda çalışır: Chrome, Edge, Opera ve birçok masaüstü uygulaması. Firefox'ta “Sistem vekil sunucu ayarlarını kullan” seçili olmalı. Bu ayarı kullanmayan programlar, çoğu oyun ve sesli görüşmeler (UDP) kapsam dışındadır. Önceden açık olan bir programı, ayarı fark etmesi için yeniden başlat.
+Sistemin vekil sunucu ayarını kullanan programlarda çalışır: Chrome, Edge, Opera ve birçok masaüstü uygulaması. Firefox'ta “Sistem vekil sunucu ayarlarını kullan” seçili olmalı. Önceden açık olan bir programı, ayarı fark etmesi için yeniden başlat.
 
-Linux'ta ayar GNOME, Cinnamon, Unity, Budgie, Pantheon, Deepin ve KDE Plasma'da değiştirilir. Xfce gibi diğer masaüstlerinde tarayıcıların uyduğu bir ayar yoktur. Orada Ayarlar sayfasındaki adresi tarayıcına yaz veya tarayıcıyı şöyle başlat:
+Bazı programlar bu ayara uymaz. Onları **Programlar** sayfasında listene ekle ve oradan aç. MnknDPI, vekil adresini `HTTPS_PROXY` ve `HTTP_PROXY` değişkenleriyle yalnızca o programa bildirir. Birçok program bunlara uyar, ama hepsi değil. Program açıksa önce, saatin yanındaki simgesi dahil, tamamen kapat.
+
+Sesli görüşmeler ve oyun sunucularıyla bağlantı genellikle UDP kullanır; MnknDPI UDP'ye karışmaz.
+
+Linux'ta ayar GNOME, Cinnamon, Unity, Budgie, Pantheon, Deepin ve KDE Plasma'da değiştirilir. Firefox, GNOME ayarları yüklüyse diğer masaüstlerinde de bu ayara uyar. Chrome ve benzerleri ise Xfce veya LXQt gibi masaüstlerinde uymaz. Orada MnknDPI ana sayfada ne yapacağını gösterir:
+
+1. Tarayıcını tamamen kapat.
+2. MnknDPI'da adının yanındaki **Aç**'a bas.
+3. Girdiğin siteler artık Etkinlik sayfasında görünür.
+
+Elle yapmak istersen tarayıcıyı Ayarlar sayfasındaki adresle başlat:
 
 ```sh
 google-chrome --proxy-pac-url=http://127.0.0.1:8881/mnkn.pac

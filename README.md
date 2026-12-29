@@ -12,6 +12,7 @@ A simple app for Windows and Linux against sites being blocked by deep packet in
 - **Finds the method by itself.** If a connection is cut, it tries the next method and remembers what worked for that site.
 - **Encrypts DNS queries** (DNS over HTTPS), so your provider cannot answer them with a wrong address.
 - **You choose the sites:** all of them, only your list, or all except your list.
+- **Opens programs through itself.** Some programs ignore the proxy setting of the system. Open them from the Programs page.
 - **Runs in the tray**, and starts with the computer if you like. Light and dark themes. English, German, Russian and Turkish, chosen to match your system.
 
 ## Install
@@ -35,9 +36,19 @@ Download from the [Releases page](https://github.com/mnknx/MnknDPI/releases).
 
 ## What it covers
 
-It works for programs that use the proxy setting of the system: Chrome, Edge, Opera and many desktop apps. In Firefox, choose “Use system proxy settings”. Programs that ignore the setting, most games, and voice calls (UDP) are not covered. Restart a program that was already open, so that it notices the setting.
+It works for programs that use the proxy setting of the system: Chrome, Edge, Opera and many desktop apps. In Firefox, choose “Use system proxy settings”. Restart a program that was already open, so that it notices the setting.
 
-On Linux, the setting is changed on GNOME, Cinnamon, Unity, Budgie, Pantheon, Deepin and KDE Plasma. Other desktops, such as Xfce, have no setting that browsers follow. Enter the address from the Settings page in the browser there, or start it like this:
+Some programs ignore the setting. Add them on the **Programs** page and open them there. MnknDPI then tells only that program about the proxy, through the variables `HTTPS_PROXY` and `HTTP_PROXY`. Many programs follow these, but not all. Close the program completely first, also its icon next to the clock.
+
+Voice calls and the connection to game servers usually use UDP, which MnknDPI does not handle.
+
+On Linux, the setting is changed on GNOME, Cinnamon, Unity, Budgie, Pantheon, Deepin and KDE Plasma. Firefox follows that setting on other desktops too, if the GNOME settings are installed. Chrome and similar browsers do not, for example on Xfce or LXQt. MnknDPI shows a guide on the home page there:
+
+1. Close the browser completely.
+2. Press **Open** next to its name in MnknDPI.
+3. The sites you visit now appear on the Activity page.
+
+To do it by hand, start the browser with the address from the Settings page:
 
 ```sh
 google-chrome --proxy-pac-url=http://127.0.0.1:8881/mnkn.pac

@@ -26,6 +26,7 @@ public sealed class ConnectionViewModel : Observable
     private string? _errorKey;
     private StatisticsSnapshot _statistics;
     private bool _heldBackShown;
+    private bool _browserSetupDismissed;
 
     public ConnectionViewModel(MnknEngine engine, SettingsStore store)
     {
@@ -44,6 +45,11 @@ public sealed class ConnectionViewModel : Observable
         Finder = new FinderViewModel(this, store);
         ToggleCommand = new Command(() => _ = ToggleAsync(), () => State != ConnectionState.Busy && !Finder.IsRunning);
         DismissErrorCommand = new Command(() => SetError(null));
+        DismissBrowserSetupCommand = new Command(() =>
+        {
+            _browserSetupDismissed = true;
+            Raise(nameof(NeedsBrowserSetup));
+        });
         ClearActivityCommand = new Command(Activity.Clear, () => Activity.Count > 0);
         Activity.CollectionChanged += (_, e) =>
         {
@@ -73,6 +79,7 @@ public sealed class ConnectionViewModel : Observable
     public ObservableCollection<ActivityItem> Activity { get; } = [];
     public Command ToggleCommand { get; }
     public Command DismissErrorCommand { get; }
+    public Command DismissBrowserSetupCommand { get; }
     public Command ClearActivityCommand { get; }
 
     public ConnectionState State => _state;
@@ -87,6 +94,12 @@ public sealed class ConnectionViewModel : Observable
     public string Uptime => _uptime.Elapsed.ToString(_uptime.Elapsed.TotalDays >= 1 ? @"d\.hh\:mm\:ss" : @"hh\:mm\:ss");
     public string? Error => _errorKey is null ? null : Texts.Get(_errorKey);
     public StatisticsSnapshot Statistics => _statistics;
+
+    /// <summary>On some Linux desktops browsers do not follow any setting, so they have to be opened in a special way.</summary>
+    public bool NeedsBrowserSetup => IsOn && !_engine.ReachesBrowsers && !_browserSetupDismissed;
+
+    /// <summary>Null while MnknDPI is off.</summary>
+    public IPEndPoint? ProxyAddress => _engine.EndPoint;
 
     /// <summary>What to enter in programs that do not follow the setting of the system.</summary>
     public string ScriptAddress => $"http://{_engine.EndPoint ?? new IPEndPoint(IPAddress.Loopback, MnknEngine.DefaultPort)}{AutoConfigScript.Path}";
@@ -117,10 +130,7 @@ public sealed class ConnectionViewModel : Observable
         try
         {
             await Task.Run(() => _engine.Start(options));
-            var wasOn = IsOn;
             SetState(ConnectionState.On);
-            if (!wasOn && !_engine.ReachesBrowsers)
-                SetError("Error.ManualSetup");
         }
         catch (EngineException exception)
         {
@@ -185,6 +195,7 @@ public sealed class ConnectionViewModel : Observable
         if (IsOn)
         {
             _uptime.Restart();
+            _browserSetupDismissed = false;
             _refresh.Start();
         }
         else

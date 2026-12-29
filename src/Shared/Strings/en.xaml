@@ -1,6 +1,7 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:s="clr-namespace:System;assembly=System.Runtime">
     <s:String x:Key="T.Nav.Home">Home</s:String>
     <s:String x:Key="T.Nav.Sites">Sites</s:String>
+    <s:String x:Key="T.Nav.Programs">Programs</s:String>
     <s:String x:Key="T.Nav.Activity">Activity</s:String>
     <s:String x:Key="T.Nav.Settings">Settings</s:String>
     <s:String x:Key="T.Window.Minimize">Minimize</s:String>
@@ -61,6 +62,26 @@
     <s:String x:Key="T.Sites.Invalid">That does not look like a site address. Example: discord.com</s:String>
     <s:String x:Key="T.Sites.Hint">Subdomains are included: discord.com also covers cdn.discord.com.</s:String>
     <s:String x:Key="T.Sites.Empty">Your list is empty. Type a site above and add it.</s:String>
+
+    <s:String x:Key="T.Programs.Intro">Some programs ignore the proxy setting of the system, such as Roblox. They use MnknDPI when you open them here.</s:String>
+    <s:String x:Key="T.Programs.List">My programs</s:String>
+    <s:String x:Key="T.Programs.Empty">Your list is empty. Add a program from the right.</s:String>
+    <s:String x:Key="T.Programs.Open">Open</s:String>
+    <s:String x:Key="T.Programs.Remove">Remove from list</s:String>
+    <s:String x:Key="T.Programs.Available">Add a program</s:String>
+    <s:String x:Key="T.Programs.Search">Search programs</s:String>
+    <s:String x:Key="T.Programs.Add">Add</s:String>
+    <s:String x:Key="T.Programs.Browse">Choose a file…</s:String>
+    <s:String x:Key="T.Programs.NothingFound">No program found to add.</s:String>
+    <s:String x:Key="T.Programs.FileType">Programs</s:String>
+    <s:String x:Key="T.Programs.Hint">If the program is already running, close it completely first. When you turn MnknDPI off, programs opened here lose their connection.</s:String>
+    <s:String x:Key="T.Programs.Started">Opening {0}.</s:String>
+    <s:String x:Key="T.Programs.AlreadyRunning">{0} was already running. To make it use MnknDPI, close it completely (also its icon next to the clock) and open it here again.</s:String>
+    <s:String x:Key="T.Programs.Missing">{0} was not found. Remove it from the list and add it again.</s:String>
+    <s:String x:Key="T.Programs.NeedsAdministrator">{0} asks for administrator rights, so it cannot be opened here.</s:String>
+    <s:String x:Key="T.Programs.Failed">{0} could not be opened.</s:String>
+    <s:String x:Key="T.Programs.NotOn">{0} was not opened because MnknDPI could not start. The home page shows the reason.</s:String>
+    <s:String x:Key="T.Programs.Unsuitable">{0} is not a program.</s:String>
 
     <s:String x:Key="T.Activity.Intro">The sites MnknDPI handled last. This list is never saved to disk and is gone when the app closes.</s:String>
     <s:String x:Key="T.Activity.Clear">Clear</s:String>

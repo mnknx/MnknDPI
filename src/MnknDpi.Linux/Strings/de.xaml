@@ -9,7 +9,11 @@
     <s:String x:Key="T.Settings.Address.Copy">Kopieren</s:String>
     <s:String x:Key="T.Dns.none.Detail">DNS-Einstellung des Systems verwenden</s:String>
     <s:String x:Key="T.Error.SettingRejected">Der Desktop hat die Änderung der Proxy-Einstellung nicht erlaubt. Vielleicht wurde sie von deiner Organisation gesperrt.</s:String>
-    <s:String x:Key="T.Error.ManualSetup">MnknDPI ist eingeschaltet, aber dieser Desktop hat keine Proxy-Einstellung, der Browser folgen. Trage die Adresse aus den Einstellungen in deinem Browser ein.</s:String>
+    <s:String x:Key="T.Guide.Title">Letzter Schritt: Browser verbinden</s:String>
+    <s:String x:Key="T.Guide.Text">Dieser Desktop hat keine Einstellung, der alle Browser folgen. Schließe deinen Browser vollständig und öffne ihn dann hier:</s:String>
+    <s:String x:Key="T.Guide.NoBrowser">Kein installierter Browser gefunden. Du kannst die Adresse unten selbst in deinem Browser eintragen.</s:String>
+    <s:String x:Key="T.Guide.Manual">Von Hand einrichten: Suche in den Einstellungen von Firefox nach „Proxy“ und klicke auf die gefundene Schaltfläche. Wähle „Automatische Proxy-Konfigurations-Adresse“ und füge diese Adresse ein:</s:String>
+    <s:String x:Key="T.Guide.Check">Ob es klappt, zeigt die Seite Aktivität: Dort erscheinen die Websites, die du öffnest. Für andere Programme gibt es die Seite Programme.</s:String>
     <s:String x:Key="T.Error.AlreadyRunning">MnknDPI läuft bereits.</s:String>
     <s:String x:Key="T.Tray.Hint">MnknDPI läuft im Hintergrund weiter. Öffne das Programm erneut, um das Fenster zurückzuholen.</s:String>
     <s:String x:Key="T.Console.On">MnknDPI ist eingeschaltet. Proxy: {0}</s:String>

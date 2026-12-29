@@ -12,7 +12,7 @@ Windows için, sitelerin derin paket incelemesi (DPI) veya DNS ile engellenmesin
 - **Yöntemi kendisi bulur.** Bağlantı kesilirse sıradaki yöntemi dener, işe yarayanı o site için hatırlar.
 - **DNS sorgularını şifreler** (DNS over HTTPS). Sağlayıcın yanlış adresle yanıt veremez.
 - **Hangi sitelerde çalışacağını sen seçersin:** tüm siteler, sadece listendekiler veya listendekiler hariç.
-- **Tepside çalışır**, istersen Windows ile başlar. Açık ve koyu tema, Türkçe ve İngilizce.
+- **Tepside çalışır**, istersen Windows ile başlar. Açık ve koyu tema. Türkçe, İngilizce, Almanca ve Rusça; dil Windows ile aynı seçilir.
 
 ## Kurulum
 
@@ -60,7 +60,7 @@ dotnet run --project src/MnknDpi.App -- --demo
 `--demo` (yalnızca Debug derlemesinde) arayüzü örnek sitelerle açar, Windows'un vekil ayarını değiştirmez.
 
 - `src/MnknDpi.Core`: vekil sunucu, bölme yöntemleri, şifreli DNS, yöntem arama. Arayüzden bağımsızdır.
-- `src/MnknDpi.App`: WPF arayüzü. Dil eklemek için `Strings/en.xaml` dosyasını çevir, `Texts.cs` ve `SettingsViewModel.cs` içine ekle.
+- `src/MnknDpi.App`: WPF arayüzü. Dil eklemek için `Strings/en.xaml` dosyasını çevir, `Texts.cs` içine ekle.
 
 Sorun bildirirken sağlayıcını, antivirüsünü, denediğin yöntemi ve DNS seçimini yaz.
 

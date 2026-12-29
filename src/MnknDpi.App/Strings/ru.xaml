@@ -1,0 +1,121 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:s="clr-namespace:System;assembly=System.Runtime">
+    <s:String x:Key="T.Nav.Home">Главная</s:String>
+    <s:String x:Key="T.Nav.Sites">Сайты</s:String>
+    <s:String x:Key="T.Nav.Activity">Активность</s:String>
+    <s:String x:Key="T.Nav.Settings">Настройки</s:String>
+    <s:String x:Key="T.Window.Minimize">Свернуть</s:String>
+    <s:String x:Key="T.Window.Maximize">Развернуть</s:String>
+    <s:String x:Key="T.Window.Close">Закрыть</s:String>
+
+    <s:String x:Key="T.Status.On">Включено</s:String>
+    <s:String x:Key="T.Status.Off">Выключено</s:String>
+    <s:String x:Key="T.Status.Busy">Секунду…</s:String>
+    <s:String x:Key="T.Status.On.Detail">Сайты теперь открываются через MnknDPI. Обновите страницу, если она не загрузилась.</s:String>
+    <s:String x:Key="T.Status.Off.Detail">Включите переключатель, чтобы открыть заблокированные сайты.</s:String>
+    <s:String x:Key="T.Status.Toggle">Включить или выключить MnknDPI</s:String>
+
+    <s:String x:Key="T.Stats.Connections">Обработано соединений</s:String>
+    <s:String x:Key="T.Stats.Dns">Зашифровано DNS-запросов</s:String>
+    <s:String x:Key="T.Stats.Retries">Повторов после обрыва</s:String>
+    <s:String x:Key="T.Stats.Uptime">Время работы</s:String>
+
+    <s:String x:Key="T.Profile.Header">Метод</s:String>
+    <s:String x:Key="T.Profile.Auto">Автоматически</s:String>
+    <s:String x:Key="T.Profile.Auto.Detail">Сам находит рабочий метод для каждого сайта.</s:String>
+    <s:String x:Key="T.Profile.Light">Лёгкий</s:String>
+    <s:String x:Key="T.Profile.Light.Detail">Разделяет запросы. Самый быстрый вариант.</s:String>
+    <s:String x:Key="T.Profile.Balanced">Сбалансированный</s:String>
+    <s:String x:Key="T.Profile.Balanced.Detail">Разделяет и доставляет части в обратном порядке.</s:String>
+    <s:String x:Key="T.Profile.Records">Разделение записи</s:String>
+    <s:String x:Key="T.Profile.Records.Detail">Для фильтров, которые собирают части обратно.</s:String>
+    <s:String x:Key="T.Profile.Strong">Сильный</s:String>
+    <s:String x:Key="T.Profile.Strong.Detail">Использует всё сразу. Некоторые сайты могут не работать.</s:String>
+    <s:String x:Key="T.Profile.Custom">Свой</s:String>
+    <s:String x:Key="T.Profile.Custom.Detail">Использует ваши значения из настроек.</s:String>
+
+    <s:String x:Key="T.Finder.Header">Какой подойдёт мне?</s:String>
+    <s:String x:Key="T.Finder.Intro">Введите сайт, который не открывается. Мы проверим методы по очереди и выберем первый рабочий.</s:String>
+    <s:String x:Key="T.Finder.Site">Сайт для проверки</s:String>
+    <s:String x:Key="T.Finder.Start">Найти метод</s:String>
+    <s:String x:Key="T.Finder.Cancel">Отмена</s:String>
+    <s:String x:Key="T.Finder.Baseline">Без MnknDPI</s:String>
+    <s:String x:Key="T.Finder.Confirmation">Последняя проверка: снова без MnknDPI</s:String>
+    <s:String x:Key="T.Finder.InvalidSite">Введите правильный адрес сайта, например discord.com.</s:String>
+    <s:String x:Key="T.Finder.AlreadyReachable">{0} открывается и без помощи. Попробуйте другой, заблокированный сайт.</s:String>
+    <s:String x:Key="T.Finder.Found">Метод «{0}» работает. Он выбран и включён.</s:String>
+    <s:String x:Key="T.Finder.Unstable">{0} иногда открывается и без MnknDPI. Возможно, соединение нестабильно; ничего не изменено. Попробуйте ещё раз позже.</s:String>
+    <s:String x:Key="T.Finder.SiteError">Сайт доступен, но ответил ошибкой {0}. Если браузер тоже показывает ошибку, её выдаёт сам сайт, а не блокировка.</s:String>
+    <s:String x:Key="T.Finder.NotFound">Ни один метод не смог открыть {0}. Выберите другой DNS-сервер в настройках и попробуйте снова.</s:String>
+
+    <s:String x:Key="T.Sites.Intro">Для каких сайтов использовать MnknDPI?</s:String>
+    <s:String x:Key="T.Sites.All">Все сайты</s:String>
+    <s:String x:Key="T.Sites.All.Detail">Список не нужен.</s:String>
+    <s:String x:Key="T.Sites.OnlyListed">Только мой список</s:String>
+    <s:String x:Key="T.Sites.OnlyListed.Detail">Остальные сайты не затрагиваются.</s:String>
+    <s:String x:Key="T.Sites.AllExceptListed">Все, кроме моего списка</s:String>
+    <s:String x:Key="T.Sites.AllExceptListed.Detail">Для сайтов, с которыми возникают проблемы.</s:String>
+    <s:String x:Key="T.Sites.List">Мой список</s:String>
+    <s:String x:Key="T.Sites.Input">Сайт для добавления</s:String>
+    <s:String x:Key="T.Sites.Add">Добавить</s:String>
+    <s:String x:Key="T.Sites.Remove">Удалить из списка</s:String>
+    <s:String x:Key="T.Sites.Invalid">Это не похоже на адрес сайта. Пример: discord.com</s:String>
+    <s:String x:Key="T.Sites.Hint">Поддомены учитываются: discord.com включает и cdn.discord.com.</s:String>
+    <s:String x:Key="T.Sites.Empty">Список пуст. Введите сайт выше и добавьте его.</s:String>
+
+    <s:String x:Key="T.Activity.Intro">Последние сайты, обработанные MnknDPI. Список не сохраняется на диск и исчезает при выходе из программы.</s:String>
+    <s:String x:Key="T.Activity.Clear">Очистить</s:String>
+    <s:String x:Key="T.Activity.Empty">Пока пусто. Здесь появятся сайты, которые вы посещаете при включённом MnknDPI.</s:String>
+
+    <s:String x:Key="T.Settings.General">Общие</s:String>
+    <s:String x:Key="T.Settings.Startup">Запускать вместе с Windows</s:String>
+    <s:String x:Key="T.Settings.Startup.Detail">Работает в фоне сразу после входа в систему.</s:String>
+    <s:String x:Key="T.Settings.Connect">Включать при запуске программы</s:String>
+    <s:String x:Key="T.Settings.Connect.Detail">Не нужно каждый раз включать вручную.</s:String>
+    <s:String x:Key="T.Settings.Tray">Работать после закрытия окна</s:String>
+    <s:String x:Key="T.Settings.Tray.Detail">Закрытие окна не останавливает включённый MnknDPI.</s:String>
+    <s:String x:Key="T.Settings.Theme">Оформление</s:String>
+    <s:String x:Key="T.Settings.Language">Язык</s:String>
+    <s:String x:Key="T.Settings.Network">Сеть</s:String>
+    <s:String x:Key="T.Settings.Dns">DNS-сервер</s:String>
+    <s:String x:Key="T.Settings.Dns.Detail">Запрашивает адреса сайтов здесь, в зашифрованном виде, а не у провайдера.</s:String>
+    <s:String x:Key="T.Settings.Custom">Свой метод</s:String>
+    <s:String x:Key="T.Settings.Custom.Detail">Используется, только когда выбран метод «Свой».</s:String>
+    <s:String x:Key="T.Settings.Custom.Use">Использовать свой метод</s:String>
+    <s:String x:Key="T.Settings.Split">Первая точка разделения (байты)</s:String>
+    <s:String x:Key="T.Settings.Split.Detail">Введите 0, чтобы отключить это разделение.</s:String>
+    <s:String x:Key="T.Settings.SplitHost">Разделять посередине имени сайта</s:String>
+    <s:String x:Key="T.Settings.Reverse">Доставлять части в обратном порядке</s:String>
+    <s:String x:Key="T.Settings.Reverse.Detail">Первые части теряются в пути, и Windows отправляет их снова.</s:String>
+    <s:String x:Key="T.Settings.Record">Разделять запись TLS</s:String>
+    <s:String x:Key="T.Settings.Record.Detail">Против фильтров, которые собирают сетевые пакеты.</s:String>
+    <s:String x:Key="T.Settings.About">О программе</s:String>
+    <s:String x:Key="T.Settings.About.Text">Открытый исходный код, лицензия MIT. MnknDPI не шифрует трафик и не скрывает IP-адрес; это не VPN.</s:String>
+
+    <s:String x:Key="T.Theme.System">Как в Windows</s:String>
+    <s:String x:Key="T.Theme.Light">Светлая</s:String>
+    <s:String x:Key="T.Theme.Dark">Тёмная</s:String>
+    <s:String x:Key="T.Language.System">Как в Windows</s:String>
+
+    <s:String x:Key="T.Dns.cloudflare">Cloudflare</s:String>
+    <s:String x:Key="T.Dns.cloudflare.Detail">Быстрый, доступен по всему миру</s:String>
+    <s:String x:Key="T.Dns.quad9">Quad9</s:String>
+    <s:String x:Key="T.Dns.quad9.Detail">Швейцарский фонд, блокирует вредоносные сайты</s:String>
+    <s:String x:Key="T.Dns.google">Google</s:String>
+    <s:String x:Key="T.Dns.google.Detail">США</s:String>
+    <s:String x:Key="T.Dns.adguard">AdGuard DNS</s:String>
+    <s:String x:Key="T.Dns.adguard.Detail">Также блокирует рекламу</s:String>
+    <s:String x:Key="T.Dns.none">Не менять</s:String>
+    <s:String x:Key="T.Dns.none.Detail">Использовать настройку DNS в Windows</s:String>
+
+    <s:String x:Key="T.Error.PortUnavailable">Не удалось открыть локальный порт. Проверьте брандмауэр или антивирус.</s:String>
+    <s:String x:Key="T.Error.SettingRejected">Windows не разрешила изменить настройку прокси. Возможно, её заблокировала ваша организация или защитная программа.</s:String>
+    <s:String x:Key="T.Error.HeldBack">Защитная программа на этом компьютере собирает разделённые запросы обратно перед отправкой. Так можно открыть только сайты, заблокированные через DNS. Разделение заработает, если отключить в антивирусе проверку сетевого трафика для MnknDPI.exe.</s:String>
+    <s:String x:Key="T.Error.Dismiss">Закрыть</s:String>
+    <s:String x:Key="T.Error.AlreadyRunning">MnknDPI уже запущен. Откройте его через значок рядом с часами.</s:String>
+
+    <s:String x:Key="T.Tray.Open">Показать MnknDPI</s:String>
+    <s:String x:Key="T.Tray.TurnOn">Включить</s:String>
+    <s:String x:Key="T.Tray.TurnOff">Выключить</s:String>
+    <s:String x:Key="T.Tray.Exit">Выход</s:String>
+    <s:String x:Key="T.Tray.Hint">MnknDPI продолжает работать в фоне. Чтобы остановить его, щёлкните этот значок правой кнопкой мыши.</s:String>
+</ResourceDictionary>

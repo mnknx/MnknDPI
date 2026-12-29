@@ -95,8 +95,6 @@
     <s:String x:Key="T.Theme.Light">Açık</s:String>
     <s:String x:Key="T.Theme.Dark">Koyu</s:String>
     <s:String x:Key="T.Language.System">Windows ile aynı</s:String>
-    <s:String x:Key="T.Language.Turkish">Türkçe</s:String>
-    <s:String x:Key="T.Language.English">English</s:String>
 
     <s:String x:Key="T.Dns.cloudflare">Cloudflare</s:String>
     <s:String x:Key="T.Dns.cloudflare.Detail">Hızlı, dünya genelinde yaygın</s:String>

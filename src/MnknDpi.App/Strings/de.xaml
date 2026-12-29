@@ -1,0 +1,121 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:s="clr-namespace:System;assembly=System.Runtime">
+    <s:String x:Key="T.Nav.Home">Start</s:String>
+    <s:String x:Key="T.Nav.Sites">Websites</s:String>
+    <s:String x:Key="T.Nav.Activity">Aktivität</s:String>
+    <s:String x:Key="T.Nav.Settings">Einstellungen</s:String>
+    <s:String x:Key="T.Window.Minimize">Minimieren</s:String>
+    <s:String x:Key="T.Window.Maximize">Maximieren</s:String>
+    <s:String x:Key="T.Window.Close">Schließen</s:String>
+
+    <s:String x:Key="T.Status.On">Ein</s:String>
+    <s:String x:Key="T.Status.Off">Aus</s:String>
+    <s:String x:Key="T.Status.Busy">Einen Moment…</s:String>
+    <s:String x:Key="T.Status.On.Detail">Websites werden jetzt über MnknDPI geöffnet. Lade Seiten neu, die nicht geladen wurden.</s:String>
+    <s:String x:Key="T.Status.Off.Detail">Schalte ein, um blockierte Websites zu öffnen.</s:String>
+    <s:String x:Key="T.Status.Toggle">MnknDPI ein- oder ausschalten</s:String>
+
+    <s:String x:Key="T.Stats.Connections">Verarbeitete Verbindungen</s:String>
+    <s:String x:Key="T.Stats.Dns">Verschlüsselte DNS-Anfragen</s:String>
+    <s:String x:Key="T.Stats.Retries">Getrennt und neu versucht</s:String>
+    <s:String x:Key="T.Stats.Uptime">Laufzeit</s:String>
+
+    <s:String x:Key="T.Profile.Header">Methode</s:String>
+    <s:String x:Key="T.Profile.Auto">Automatisch</s:String>
+    <s:String x:Key="T.Profile.Auto.Detail">Findet selbst, was für jede Website funktioniert.</s:String>
+    <s:String x:Key="T.Profile.Light">Leicht</s:String>
+    <s:String x:Key="T.Profile.Light.Detail">Teilt Anfragen auf. Die schnellste Option.</s:String>
+    <s:String x:Key="T.Profile.Balanced">Ausgewogen</s:String>
+    <s:String x:Key="T.Profile.Balanced.Detail">Teilt auf und lässt die Teile umgekehrt ankommen.</s:String>
+    <s:String x:Key="T.Profile.Records">Record-Teilung</s:String>
+    <s:String x:Key="T.Profile.Records.Detail">Für Filter, die die Teile wieder zusammensetzen.</s:String>
+    <s:String x:Key="T.Profile.Strong">Stark</s:String>
+    <s:String x:Key="T.Profile.Strong.Detail">Nutzt alles zusammen. Kann einzelne Websites stören.</s:String>
+    <s:String x:Key="T.Profile.Custom">Eigene</s:String>
+    <s:String x:Key="T.Profile.Custom.Detail">Nutzt deine Werte aus den Einstellungen.</s:String>
+
+    <s:String x:Key="T.Finder.Header">Welche funktioniert bei mir?</s:String>
+    <s:String x:Key="T.Finder.Intro">Gib eine Website ein, die sich nicht öffnet. Wir testen jede Methode und wählen die erste, die funktioniert.</s:String>
+    <s:String x:Key="T.Finder.Site">Zu testende Website</s:String>
+    <s:String x:Key="T.Finder.Start">Methode finden</s:String>
+    <s:String x:Key="T.Finder.Cancel">Abbrechen</s:String>
+    <s:String x:Key="T.Finder.Baseline">Ohne MnknDPI</s:String>
+    <s:String x:Key="T.Finder.Confirmation">Letzte Prüfung: noch einmal ohne MnknDPI</s:String>
+    <s:String x:Key="T.Finder.InvalidSite">Gib eine gültige Adresse ein, zum Beispiel discord.com.</s:String>
+    <s:String x:Key="T.Finder.AlreadyReachable">{0} öffnet sich bereits ohne Hilfe. Versuche eine andere, blockierte Website.</s:String>
+    <s:String x:Key="T.Finder.Found">„{0}“ funktioniert. Die Methode ist jetzt ausgewählt und eingeschaltet.</s:String>
+    <s:String x:Key="T.Finder.Unstable">{0} öffnet sich manchmal auch ohne MnknDPI. Vielleicht ist deine Verbindung instabil; es wurde nichts geändert. Versuche es später noch einmal.</s:String>
+    <s:String x:Key="T.Finder.SiteError">Die Website wurde erreicht, antwortete aber mit Fehler {0}. Wenn auch dein Browser einen Fehler zeigt, kommt er von der Website selbst, nicht von der Sperre.</s:String>
+    <s:String x:Key="T.Finder.NotFound">Keine Methode konnte {0} öffnen. Wähle in den Einstellungen einen anderen DNS-Server und versuche es erneut.</s:String>
+
+    <s:String x:Key="T.Sites.Intro">Für welche Websites soll MnknDPI aktiv sein?</s:String>
+    <s:String x:Key="T.Sites.All">Alle Websites</s:String>
+    <s:String x:Key="T.Sites.All.Detail">Keine Liste nötig.</s:String>
+    <s:String x:Key="T.Sites.OnlyListed">Nur meine Liste</s:String>
+    <s:String x:Key="T.Sites.OnlyListed.Detail">Andere Websites bleiben unberührt.</s:String>
+    <s:String x:Key="T.Sites.AllExceptListed">Alle außer meiner Liste</s:String>
+    <s:String x:Key="T.Sites.AllExceptListed.Detail">Für Websites, die Probleme machen.</s:String>
+    <s:String x:Key="T.Sites.List">Meine Liste</s:String>
+    <s:String x:Key="T.Sites.Input">Hinzuzufügende Website</s:String>
+    <s:String x:Key="T.Sites.Add">Hinzufügen</s:String>
+    <s:String x:Key="T.Sites.Remove">Aus der Liste entfernen</s:String>
+    <s:String x:Key="T.Sites.Invalid">Das sieht nicht wie eine Website-Adresse aus. Beispiel: discord.com</s:String>
+    <s:String x:Key="T.Sites.Hint">Subdomains sind enthalten: discord.com gilt auch für cdn.discord.com.</s:String>
+    <s:String x:Key="T.Sites.Empty">Deine Liste ist leer. Gib oben eine Website ein und füge sie hinzu.</s:String>
+
+    <s:String x:Key="T.Activity.Intro">Die zuletzt von MnknDPI verarbeiteten Websites. Diese Liste wird nie gespeichert und verschwindet, wenn das Programm beendet wird.</s:String>
+    <s:String x:Key="T.Activity.Clear">Leeren</s:String>
+    <s:String x:Key="T.Activity.Empty">Noch nichts. Hier erscheinen Websites, die du besuchst, während MnknDPI eingeschaltet ist.</s:String>
+
+    <s:String x:Key="T.Settings.General">Allgemein</s:String>
+    <s:String x:Key="T.Settings.Startup">Mit Windows starten</s:String>
+    <s:String x:Key="T.Settings.Startup.Detail">Läuft nach der Anmeldung im Hintergrund.</s:String>
+    <s:String x:Key="T.Settings.Connect">Beim Programmstart einschalten</s:String>
+    <s:String x:Key="T.Settings.Connect.Detail">Du musst nicht jedes Mal selbst einschalten.</s:String>
+    <s:String x:Key="T.Settings.Tray">Nach dem Schließen weiterlaufen</s:String>
+    <s:String x:Key="T.Settings.Tray.Detail">Das Schließen des Fensters beendet MnknDPI nicht, solange es eingeschaltet ist.</s:String>
+    <s:String x:Key="T.Settings.Theme">Darstellung</s:String>
+    <s:String x:Key="T.Settings.Language">Sprache</s:String>
+    <s:String x:Key="T.Settings.Network">Netzwerk</s:String>
+    <s:String x:Key="T.Settings.Dns">DNS-Server</s:String>
+    <s:String x:Key="T.Settings.Dns.Detail">Fragt Website-Namen verschlüsselt hier ab statt bei deinem Anbieter.</s:String>
+    <s:String x:Key="T.Settings.Custom">Eigene Methode</s:String>
+    <s:String x:Key="T.Settings.Custom.Detail">Wird nur verwendet, wenn die Methode „Eigene“ ausgewählt ist.</s:String>
+    <s:String x:Key="T.Settings.Custom.Use">Eigene Methode verwenden</s:String>
+    <s:String x:Key="T.Settings.Split">Erste Teilungsstelle (Byte)</s:String>
+    <s:String x:Key="T.Settings.Split.Detail">Gib 0 ein, um diese Teilung auszuschalten.</s:String>
+    <s:String x:Key="T.Settings.SplitHost">In der Mitte des Website-Namens teilen</s:String>
+    <s:String x:Key="T.Settings.Reverse">Teile in umgekehrter Reihenfolge ankommen lassen</s:String>
+    <s:String x:Key="T.Settings.Reverse.Detail">Die ersten Teile gehen unterwegs verloren und Windows sendet sie erneut.</s:String>
+    <s:String x:Key="T.Settings.Record">TLS-Record teilen</s:String>
+    <s:String x:Key="T.Settings.Record.Detail">Gegen Filter, die Netzwerkpakete zusammensetzen.</s:String>
+    <s:String x:Key="T.Settings.About">Info</s:String>
+    <s:String x:Key="T.Settings.About.Text">Open Source unter der MIT-Lizenz. MnknDPI verschlüsselt deinen Datenverkehr nicht und verbirgt deine IP-Adresse nicht; es ist kein VPN.</s:String>
+
+    <s:String x:Key="T.Theme.System">Wie Windows</s:String>
+    <s:String x:Key="T.Theme.Light">Hell</s:String>
+    <s:String x:Key="T.Theme.Dark">Dunkel</s:String>
+    <s:String x:Key="T.Language.System">Wie Windows</s:String>
+
+    <s:String x:Key="T.Dns.cloudflare">Cloudflare</s:String>
+    <s:String x:Key="T.Dns.cloudflare.Detail">Schnell und weltweit verfügbar</s:String>
+    <s:String x:Key="T.Dns.quad9">Quad9</s:String>
+    <s:String x:Key="T.Dns.quad9.Detail">Schweizer Stiftung, blockiert schädliche Websites</s:String>
+    <s:String x:Key="T.Dns.google">Google</s:String>
+    <s:String x:Key="T.Dns.google.Detail">USA</s:String>
+    <s:String x:Key="T.Dns.adguard">AdGuard DNS</s:String>
+    <s:String x:Key="T.Dns.adguard.Detail">Blockiert auch Werbung</s:String>
+    <s:String x:Key="T.Dns.none">Nicht ändern</s:String>
+    <s:String x:Key="T.Dns.none.Detail">DNS-Einstellung von Windows verwenden</s:String>
+
+    <s:String x:Key="T.Error.PortUnavailable">Es konnte kein lokaler Port geöffnet werden. Prüfe deine Firewall oder dein Antivirenprogramm.</s:String>
+    <s:String x:Key="T.Error.SettingRejected">Windows hat die Änderung der Proxy-Einstellung nicht erlaubt. Vielleicht wurde sie von deiner Organisation oder einer Sicherheitssoftware gesperrt.</s:String>
+    <s:String x:Key="T.Error.HeldBack">Eine Sicherheitssoftware auf diesem Computer setzt die geteilten Anfragen vor dem Senden wieder zusammen. So lassen sich nur Websites öffnen, die per DNS blockiert sind. Die Teilung funktioniert auch, wenn du im Antivirenprogramm die Prüfung des Netzwerkverkehrs für MnknDPI.exe ausschaltest.</s:String>
+    <s:String x:Key="T.Error.Dismiss">Schließen</s:String>
+    <s:String x:Key="T.Error.AlreadyRunning">MnknDPI läuft bereits. Öffne es über das Symbol neben der Uhr.</s:String>
+
+    <s:String x:Key="T.Tray.Open">MnknDPI anzeigen</s:String>
+    <s:String x:Key="T.Tray.TurnOn">Einschalten</s:String>
+    <s:String x:Key="T.Tray.TurnOff">Ausschalten</s:String>
+    <s:String x:Key="T.Tray.Exit">Beenden</s:String>
+    <s:String x:Key="T.Tray.Hint">MnknDPI läuft im Hintergrund weiter. Klicke mit der rechten Maustaste auf dieses Symbol, um es zu beenden.</s:String>
+</ResourceDictionary>

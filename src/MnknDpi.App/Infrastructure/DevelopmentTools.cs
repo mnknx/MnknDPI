@@ -83,7 +83,7 @@ internal static class Screenshots
         window.Show();
 
         store.Current.Sites = ["discord.com"];
-        foreach (var language in new[] { "tr", "en" })
+        foreach (var (language, _) in Texts.Languages)
         {
             Texts.Apply(language);
             foreach (var theme in new[] { ThemeChoice.Dark, ThemeChoice.Light })

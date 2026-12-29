@@ -8,6 +8,10 @@ public static class Texts
 {
     public const string System = "system";
 
+    /// <summary>The file name in Strings, and what the language calls itself.</summary>
+    public static IReadOnlyList<(string Code, string Name)> Languages { get; } =
+        [("tr", "Türkçe"), ("en", "English"), ("de", "Deutsch"), ("ru", "Русский")];
+
     private static ResourceDictionary? _current;
 
     public static event Action? Changed;
@@ -15,9 +19,9 @@ public static class Texts
     public static void Apply(string language)
     {
         if (language == System)
-            language = CultureInfo.InstalledUICulture.TwoLetterISOLanguageName;
+            language = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
         // Languages without a translation fall back to English.
-        var file = language == "tr" ? "tr" : "en";
+        var file = Languages.Any(l => l.Code == language) ? language : "en";
         _current = ResourceSwap.Replace(_current, $"Strings/{file}.xaml");
         Changed?.Invoke();
     }

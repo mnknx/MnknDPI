@@ -12,7 +12,7 @@ A simple Windows app against sites being blocked by deep packet inspection (DPI)
 - **Finds the method by itself.** If a connection is cut, it tries the next method and remembers what worked for that site.
 - **Encrypts DNS queries** (DNS over HTTPS), so your provider cannot answer them with a wrong address.
 - **You choose the sites:** all of them, only your list, or all except your list.
-- **Runs in the tray**, and starts with Windows if you like. Light and dark themes, English and Turkish.
+- **Runs in the tray**, and starts with Windows if you like. Light and dark themes. English, German, Russian and Turkish, chosen to match Windows.
 
 ## Install
 
@@ -60,7 +60,7 @@ dotnet run --project src/MnknDpi.App -- --demo
 `--demo` (Debug builds only) shows the interface with example sites, without changing the Windows proxy setting.
 
 - `src/MnknDpi.Core`: proxy, splitting methods, encrypted DNS, method search. Independent of the interface.
-- `src/MnknDpi.App`: the WPF interface. To add a language, translate `Strings/en.xaml` and list it in `Texts.cs` and `SettingsViewModel.cs`.
+- `src/MnknDpi.App`: the WPF interface. To add a language, translate `Strings/en.xaml` and list it in `Texts.cs`.
 
 When reporting a problem, please mention your provider, your antivirus, the method you tried and your DNS choice.
 

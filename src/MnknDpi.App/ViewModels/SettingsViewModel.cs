@@ -24,8 +24,9 @@ public sealed class SettingsViewModel : Observable
     public IReadOnlyList<Choice<ThemeChoice>> Themes { get; } =
         [new(ThemeChoice.System, "Theme.System"), new(ThemeChoice.Light, "Theme.Light"), new(ThemeChoice.Dark, "Theme.Dark")];
 
+    // The names have no translation, so they are shown as they are.
     public IReadOnlyList<Choice<string>> Languages { get; } =
-        [new(Texts.System, "Language.System"), new("tr", "Language.Turkish"), new("en", "Language.English")];
+        [new(Texts.System, "Language.System"), .. Texts.Languages.Select(l => new Choice<string>(l.Code, l.Name))];
 
     public IReadOnlyList<Choice<string>> DnsServers { get; } =
         [.. DnsPresets.All.Select(p => new Choice<string>(p.Id, "Dns." + p.Id, $"Dns.{p.Id}.Detail"))];

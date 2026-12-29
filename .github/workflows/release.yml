@@ -1,6 +1,7 @@
 name: Release
 
-# Push a tag such as v0.1.0 to publish a release.
+# Publish a release with a new tag such as v0.1.0 on GitHub; this adds the download to it.
+# Pushing only the tag works too and creates the release as well.
 on:
   push:
     tags: ["v*"]
@@ -29,8 +30,13 @@ jobs:
           $zip = "MnknDPI-$version-win-x64.zip"
           Compress-Archive artifacts/MnknDPI $zip
           (Get-FileHash $zip).Hash + "  $zip" | Out-File "$zip.sha256" -Encoding ascii
-      - name: Create release
+      - name: Add to release
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create $env:GITHUB_REF_NAME (Get-ChildItem MnknDPI-*.zip*) --generate-notes
+        run: |
+          $files = Get-ChildItem MnknDPI-*.zip*
+          gh release view $env:GITHUB_REF_NAME *> $null
+          if ($LASTEXITCODE) { gh release create $env:GITHUB_REF_NAME $files --generate-notes }
+          else { gh release upload $env:GITHUB_REF_NAME $files --clobber }
+          exit $LASTEXITCODE

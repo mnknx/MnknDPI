@@ -2,15 +2,15 @@ using System.ComponentModel;
 using System.Net;
 using System.Net.Sockets;
 using MnknDpi.Core.Proxy;
-using MnknDpi.Core.Windows;
+using MnknDpi.Core.Platform;
 
 namespace MnknDpi.Core.Engine;
 
 public enum EngineError
 {
-    /// <summary>Windows did not let us open a local port.</summary>
+    /// <summary>The system did not let us open a local port.</summary>
     PortUnavailable,
-    /// <summary>Windows did not accept the proxy setting, or the original could not be saved.</summary>
+    /// <summary>The system did not accept the proxy setting, or the original could not be saved.</summary>
     SettingRejected,
 }
 
@@ -19,7 +19,7 @@ public sealed class EngineException(EngineError error, Exception inner) : Except
     public EngineError Error => error;
 }
 
-/// <summary>Runs the local proxy and points Windows at it. Start and Stop may be called repeatedly.</summary>
+/// <summary>Runs the local proxy and points the system at it. Start and Stop may be called repeatedly.</summary>
 /// <param name="resolve">Replaces the DNS server of the options.</param>
 public sealed class MnknEngine(ISystemProxy systemProxy, int port = MnknEngine.DefaultPort, Resolve? resolve = null) : IDisposable
 {
@@ -34,6 +34,9 @@ public sealed class MnknEngine(ISystemProxy systemProxy, int port = MnknEngine.D
 
     public StatisticsSnapshot Statistics => _server?.Statistics ?? default;
     public IPEndPoint? EndPoint => _server?.EndPoint;
+
+    /// <inheritdoc cref="ISystemProxy.ReachesBrowsers"/>
+    public bool ReachesBrowsers => systemProxy.ReachesBrowsers;
 
     /// <summary>Starts the bypass, or applies new options without interrupting open connections.</summary>
     /// <exception cref="EngineException">The bypass could not be started.</exception>

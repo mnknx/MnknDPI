@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>mnkndpi</AssemblyName>
+    <RootNamespace>MnknDpi.App</RootNamespace>
+    <Description>Opens sites blocked by deep packet inspection</Description>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <AvaloniaUseCompiledBindingsByDefault>false</AvaloniaUseCompiledBindingsByDefault>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia.Desktop" Version="11.3.18" />
+    <!-- Only reports builds to the makers of Avalonia. -->
+    <PackageReference Include="Avalonia.BuildServices" Version="11.3.2" ExcludeAssets="all" PrivateAssets="all" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="11.3.18" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="11.3.18" />
+    <ProjectReference Include="..\MnknDpi.Core\MnknDpi.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Everything the Windows and Linux interfaces have in common. -->
+    <Using Include="Avalonia.Threading" />
+    <Compile Include="..\Shared\**\*.cs" LinkBase="Shared" />
+    <EmbeddedResource Include="..\Shared\Strings\*.xaml" LogicalName="Shared/%(Filename)" />
+    <EmbeddedResource Include="Strings\*.xaml" LogicalName="Linux/%(Filename)" />
+    <AvaloniaResource Include="Assets\*.png" />
+  </ItemGroup>
+</Project>

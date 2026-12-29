@@ -27,11 +27,16 @@ public sealed class Command(Action<object?> execute, Func<bool>? canExecute = nu
 {
     public Command(Action execute, Func<bool>? canExecute = null) : this(_ => execute(), canExecute) { }
 
+    private static event EventHandler? AvailabilityChanged;
+
     public event EventHandler? CanExecuteChanged
     {
-        add => CommandManager.RequerySuggested += value;
-        remove => CommandManager.RequerySuggested -= value;
+        add => AvailabilityChanged += value;
+        remove => AvailabilityChanged -= value;
     }
+
+    /// <summary>Makes every button ask again whether its command is available.</summary>
+    public static void Refresh() => AvailabilityChanged?.Invoke(null, EventArgs.Empty);
 
     public bool CanExecute(object? parameter) => canExecute?.Invoke() ?? true;
     public void Execute(object? parameter) => execute(parameter);

@@ -3,7 +3,7 @@ using System.Net.Sockets;
 using System.Text;
 using MnknDpi.Core.Engine;
 using MnknDpi.Core.Packets;
-using MnknDpi.Core.Windows;
+using MnknDpi.Core.Platform;
 
 namespace MnknDpi.Core.Proxy;
 
@@ -129,7 +129,7 @@ internal sealed class MnknTunnel(ProxyConfiguration configuration, MnknStatistic
         for (var i = 0; i < pieces.Count; i++)
         {
             var isLast = i == pieces.Count - 1;
-            // A piece that expires at the first router is sent again by Windows after the last one has arrived.
+            // A piece that expires at the first router is sent again by the system after the last one has arrived.
             if (method.ReverseOrder && pieces.Count > 1)
                 socket.Ttl = isLast ? normalTtl : (short)1;
             socket.Send(pieces[i].Span);

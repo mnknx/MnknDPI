@@ -54,6 +54,9 @@ public sealed class SettingsViewModel : Observable
         get => Themes.First(t => t.Value == Current.Theme);
         set
         {
+            // Lists report null for a moment while they are being built or taken away.
+            if (value is null)
+                return;
             Change(s => s.Theme = value.Value);
             ThemeManager.Apply(value.Value);
         }
@@ -64,6 +67,8 @@ public sealed class SettingsViewModel : Observable
         get => Languages.FirstOrDefault(l => l.Value == Current.Language) ?? Languages[0];
         set
         {
+            if (value is null)
+                return;
             Change(s => s.Language = value.Value);
             Texts.Apply(value.Value);
         }
@@ -72,7 +77,11 @@ public sealed class SettingsViewModel : Observable
     public Choice<string> Dns
     {
         get => DnsServers.First(d => d.Value == DnsPresets.Get(Current.Dns).Id);
-        set => Change(s => s.Dns = value.Value, true);
+        set
+        {
+            if (value is not null)
+                Change(s => s.Dns = value.Value, true);
+        }
     }
 
     public int SplitPosition { get => Current.SplitPosition; set => Change(s => s.SplitPosition = Math.Clamp(value, 0, 1000), true); }

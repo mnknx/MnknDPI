@@ -1,6 +1,6 @@
 using System.Net.Sockets;
 
-namespace MnknDpi.Core.Windows;
+namespace MnknDpi.Core.Platform;
 
 internal static class SocketInfo
 {
@@ -11,10 +11,12 @@ internal static class SocketInfo
     /// <summary>
     /// The number of bytes Windows has really put on the network. Security software can accept data
     /// from a program and keep it, which the program cannot see in any other way.
-    /// Null if this version of Windows cannot tell.
+    /// Null if the system cannot tell; there is no such software to look for outside Windows.
     /// </summary>
     public static ulong? BytesOut(Socket socket)
     {
+        if (!OperatingSystem.IsWindows())
+            return null;
         try
         {
             var info = new byte[InfoSize];

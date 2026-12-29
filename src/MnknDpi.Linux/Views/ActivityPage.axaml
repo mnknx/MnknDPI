@@ -1,0 +1,30 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="MnknDpi.App.Views.ActivityPage">
+    <DockPanel MaxWidth="900" Margin="12,8,24,24">
+        <DockPanel Margin="0,0,0,12" DockPanel.Dock="Top">
+            <Button Margin="24,0,0,0" VerticalAlignment="Bottom" Command="{Binding ClearActivityCommand}" Content="{DynamicResource T.Activity.Clear}" DockPanel.Dock="Right" Theme="{StaticResource PlainButton}" />
+            <StackPanel>
+                <TextBlock Classes="title" Text="{DynamicResource T.Nav.Activity}" />
+                <TextBlock Classes="quiet" Text="{DynamicResource T.Activity.Intro}" />
+            </StackPanel>
+        </DockPanel>
+        <Border Padding="20,8" Classes="card">
+            <Panel>
+                <ScrollViewer>
+                    <ItemsControl ItemsSource="{Binding Activity}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <DockPanel Margin="0,9">
+                                    <TextBlock Width="80" Classes="quiet" DockPanel.Dock="Right" Text="{Binding LastSeen}" TextAlignment="Right" />
+                                    <TextBlock Width="60" Classes="quiet" DockPanel.Dock="Right" Text="{Binding Count, StringFormat={}{0}×}" TextAlignment="Right" />
+                                    <TextBlock Text="{Binding Title}" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" />
+                                </DockPanel>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+                <TextBlock Margin="0,12" Classes="quiet" IsVisible="{Binding !Activity.Count}" Text="{DynamicResource T.Activity.Empty}" />
+            </Panel>
+        </Border>
+    </DockPanel>
+</UserControl>

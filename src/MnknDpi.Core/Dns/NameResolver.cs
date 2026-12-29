@@ -7,7 +7,7 @@ using SystemDns = System.Net.Dns;
 namespace MnknDpi.Core.Dns;
 
 /// <summary>
-/// Looks names up with DNS over HTTPS. Falls back to the Windows resolver, which also knows
+/// Looks names up with DNS over HTTPS. Falls back to the resolver of the system, which also knows
 /// names that only exist in the local network.
 /// </summary>
 public sealed class NameResolver(DnsPreset preset, HttpMessageHandler? handler = null, Action? onQuery = null)

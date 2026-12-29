@@ -1,10 +1,12 @@
 using System.Collections.Concurrent;
 using System.Collections.ObjectModel;
+using System.Collections.Specialized;
 using System.Diagnostics;
-using System.Windows.Threading;
+using System.Net;
 using MnknDpi.App.Infrastructure;
 using MnknDpi.Core.Diagnostics;
 using MnknDpi.Core.Engine;
+using MnknDpi.Core.Proxy;
 
 namespace MnknDpi.App.ViewModels;
 
@@ -43,6 +45,11 @@ public sealed class ConnectionViewModel : Observable
         ToggleCommand = new Command(() => _ = ToggleAsync(), () => State != ConnectionState.Busy && !Finder.IsRunning);
         DismissErrorCommand = new Command(() => SetError(null));
         ClearActivityCommand = new Command(Activity.Clear, () => Activity.Count > 0);
+        Activity.CollectionChanged += (_, e) =>
+        {
+            if (Activity.Count == 0 || e.Action == NotifyCollectionChangedAction.Add)
+                Command.Refresh();
+        };
 
         _refresh = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1) };
         _refresh.Tick += (_, _) => Refresh();
@@ -81,6 +88,9 @@ public sealed class ConnectionViewModel : Observable
     public string? Error => _errorKey is null ? null : Texts.Get(_errorKey);
     public StatisticsSnapshot Statistics => _statistics;
 
+    /// <summary>What to enter in programs that do not follow the setting of the system.</summary>
+    public string ScriptAddress => $"http://{_engine.EndPoint ?? new IPEndPoint(IPAddress.Loopback, MnknEngine.DefaultPort)}{AutoConfigScript.Path}";
+
     public Choice<ProfileId> SelectedProfile
     {
         get => Profiles.First(p => p.Value == _store.Current.Profile);
@@ -107,7 +117,10 @@ public sealed class ConnectionViewModel : Observable
         try
         {
             await Task.Run(() => _engine.Start(options));
+            var wasOn = IsOn;
             SetState(ConnectionState.On);
+            if (!wasOn && !_engine.ReachesBrowsers)
+                SetError("Error.ManualSetup");
         }
         catch (EngineException exception)
         {
@@ -184,7 +197,7 @@ public sealed class ConnectionViewModel : Observable
         RaiseAll();
         if (wasOn != IsOn)
             IsOnChanged?.Invoke(IsOn);
-        System.Windows.Input.CommandManager.InvalidateRequerySuggested();
+        Command.Refresh();
     }
 
     private void SetError(string? key)

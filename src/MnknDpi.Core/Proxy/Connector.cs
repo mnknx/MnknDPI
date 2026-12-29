@@ -51,7 +51,7 @@ internal static class Connector
         var socket = new Socket(address.AddressFamily, SocketType.Stream, ProtocolType.Tcp);
         try
         {
-            // Without this, Windows would join the pieces of the first request again.
+            // Without this, the system would join the pieces of the first request again.
             socket.NoDelay = true;
             socket.SetSocketOption(SocketOptionLevel.Socket, SocketOptionName.KeepAlive, true);
             await socket.ConnectAsync(new IPEndPoint(address, port), cancellationToken);

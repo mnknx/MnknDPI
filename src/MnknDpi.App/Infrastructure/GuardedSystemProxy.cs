@@ -2,7 +2,7 @@ using System.ComponentModel;
 using System.Diagnostics;
 using System.IO;
 using Microsoft.Win32;
-using MnknDpi.Core.Windows;
+using MnknDpi.Core.Platform;
 
 namespace MnknDpi.App.Infrastructure;
 
@@ -16,10 +16,10 @@ internal sealed class GuardedSystemProxy : ISystemProxy
     private const string RunOnceKey = @"Software\Microsoft\Windows\CurrentVersion\RunOnce";
     private const string RunOnceName = "MnknDPI";
 
-    private readonly SystemProxy _proxy = Create();
+    private readonly WindowsProxy _proxy = Create();
     private Process? _guard;
 
-    private static SystemProxy Create() => new(Path.Combine(SettingsStore.Folder, "original-proxy.json"));
+    private static WindowsProxy Create() => new(Path.Combine(SettingsStore.Folder, "original-proxy.json"));
 
     public void Apply(Uri script)
     {

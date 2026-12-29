@@ -1,0 +1,20 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:s="clr-namespace:System;assembly=System.Runtime">
+    <!-- Texts that differ from Shared/Strings or only exist on Linux. -->
+    <s:String x:Key="T.Theme.System">Same as the system</s:String>
+    <s:String x:Key="T.Language.System">Same as the system</s:String>
+    <s:String x:Key="T.Settings.Startup">Start at login</s:String>
+    <s:String x:Key="T.Settings.Reverse.Detail">The first pieces get lost on the way and the system sends them again.</s:String>
+    <s:String x:Key="T.Settings.Address">Address for browsers</s:String>
+    <s:String x:Key="T.Settings.Address.Detail">For programs that ignore the proxy setting of the system: enter it as the automatic configuration (PAC) address.</s:String>
+    <s:String x:Key="T.Settings.Address.Copy">Copy</s:String>
+    <s:String x:Key="T.Dns.none.Detail">Use the DNS setting of the system</s:String>
+    <s:String x:Key="T.Error.SettingRejected">The desktop did not allow changing the proxy setting. Your organization may have locked it.</s:String>
+    <s:String x:Key="T.Error.ManualSetup">MnknDPI is on, but this desktop has no proxy setting that browsers follow. Enter the address from the Settings page in your browser.</s:String>
+    <s:String x:Key="T.Error.AlreadyRunning">MnknDPI is already running.</s:String>
+    <s:String x:Key="T.Tray.Hint">MnknDPI keeps running in the background. Open the app again to bring the window back.</s:String>
+    <s:String x:Key="T.Console.On">MnknDPI is on. Proxy: {0}</s:String>
+    <s:String x:Key="T.Console.Script">Automatic configuration (PAC): {0}</s:String>
+    <s:String x:Key="T.Console.Stop">Press Ctrl+C to stop.</s:String>
+    <s:String x:Key="T.Console.Manual">The desktop setting was not changed; enter the address in your programs yourself.</s:String>
+    <s:String x:Key="T.Console.NoDisplay">No graphical display was found. To run without a window: mnkndpi --console</s:String>
+</ResourceDictionary>

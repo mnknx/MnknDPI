@@ -4,13 +4,17 @@ using MnknDpi.Core.Engine;
 namespace MnknDpi.Core.Proxy;
 
 /// <summary>
-/// The script that tells Windows and browsers which sites use the proxy. "DIRECT" at the end lets
+/// The script that tells browsers which sites use the proxy. "DIRECT" at the end lets
 /// programs that cannot reach the proxy, such as Store apps, connect without it.
 /// </summary>
 public static class AutoConfigScript
 {
     public const string Path = "/mnkn.pac";
     public const string ContentType = "application/x-ns-proxy-autoconfig";
+
+    /// <summary>Whether this is the address of a script that was served by MnknDPI on this computer.</summary>
+    public static bool IsLocalAddress(string? address) =>
+        Uri.TryCreate(address, UriKind.Absolute, out var uri) && uri.IsLoopback && uri.AbsolutePath == Path;
 
     public static string Build(int port, SiteMode mode, IEnumerable<string> sites)
     {

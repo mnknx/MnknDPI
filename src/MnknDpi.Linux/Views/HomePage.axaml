@@ -1,0 +1,88 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="MnknDpi.App.Views.HomePage" xmlns:v="clr-namespace:MnknDpi.App.Views">
+    <ScrollViewer>
+        <StackPanel MaxWidth="900" Margin="12,8,24,24">
+
+            <!-- Error -->
+            <Border Margin="0,0,0,12" Padding="16,12" Background="{DynamicResource DangerSoft}" CornerRadius="12" IsVisible="{Binding Error, Converter={x:Static ObjectConverters.IsNotNull}}">
+                <DockPanel>
+                    <Button AutomationProperties.Name="{DynamicResource T.Error.Dismiss}" Command="{Binding DismissErrorCommand}" DockPanel.Dock="Right" Tag="{StaticResource IconCross}" Theme="{StaticResource IconButton}" />
+                    <Path Margin="0,0,12,0" Classes="icon bad" Data="{StaticResource IconWarning}" />
+                    <TextBlock VerticalAlignment="Center" AutomationProperties.LiveSetting="Assertive" Text="{Binding Error}" />
+                </DockPanel>
+            </Border>
+
+            <!-- Status and main switch -->
+            <Border Classes="hero" Classes.on="{Binding IsOn}">
+                <DockPanel>
+                    <Button Margin="32,0,0,0" VerticalAlignment="Center" AutomationProperties.HelpText="{Binding Title}" AutomationProperties.Name="{DynamicResource T.Status.Toggle}" Classes.on="{Binding IsOn}" Command="{Binding ToggleCommand}" DockPanel.Dock="Right" Theme="{StaticResource HeroSwitch}" />
+                    <StackPanel VerticalAlignment="Center" Spacing="4">
+                        <TextBlock FontSize="42" FontWeight="SemiBold" Text="{Binding Title}" />
+                        <TextBlock MaxWidth="420" HorizontalAlignment="Left" FontSize="15" Opacity="0.85" Text="{Binding Detail}" />
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+
+            <!-- Figures -->
+            <UniformGrid Margin="32,20" Rows="1">
+                <StackPanel>
+                    <TextBlock Classes="figure" Text="{Binding Uptime}" />
+                    <TextBlock Classes="quiet" Text="{DynamicResource T.Stats.Uptime}" />
+                </StackPanel>
+                <StackPanel>
+                    <TextBlock Classes="figure" Text="{Binding Statistics.Connections, StringFormat=N0}" />
+                    <TextBlock Classes="quiet" Text="{DynamicResource T.Stats.Connections}" />
+                </StackPanel>
+                <StackPanel>
+                    <TextBlock Classes="figure" Text="{Binding Statistics.DnsQueries, StringFormat=N0}" />
+                    <TextBlock Classes="quiet" Text="{DynamicResource T.Stats.Dns}" />
+                </StackPanel>
+                <StackPanel>
+                    <TextBlock Classes="figure" Text="{Binding Statistics.Retries, StringFormat=N0}" />
+                    <TextBlock Classes="quiet" Text="{DynamicResource T.Stats.Retries}" />
+                </StackPanel>
+            </UniformGrid>
+
+            <Grid ColumnDefinitions="*,12,*">
+                <Border Padding="12,18,12,12" Classes="card">
+                    <StackPanel>
+                        <TextBlock Margin="12,0,0,8" Classes="heading" Text="{DynamicResource T.Profile.Header}" />
+                        <ListBox AutomationProperties.Name="{DynamicResource T.Profile.Header}" Classes="choices" ItemsSource="{Binding Profiles}" SelectedItem="{Binding SelectedProfile}" />
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="2" Classes="card">
+                    <StackPanel>
+                        <TextBlock Classes="heading" Text="{DynamicResource T.Finder.Header}" />
+                        <TextBlock Margin="0,4,0,14" Classes="quiet" Text="{DynamicResource T.Finder.Intro}" />
+                        <TextBox AutomationProperties.Name="{DynamicResource T.Finder.Site}" Text="{Binding Finder.Site}">
+                            <TextBox.KeyBindings>
+                                <KeyBinding Command="{Binding Finder.StartCommand}" Gesture="Enter" />
+                            </TextBox.KeyBindings>
+                        </TextBox>
+                        <Panel Margin="0,10,0,0">
+                            <Button HorizontalAlignment="Stretch" Command="{Binding Finder.StartCommand}" Content="{DynamicResource T.Finder.Start}" IsVisible="{Binding !Finder.IsRunning}" Theme="{StaticResource AccentButton}" />
+                            <Button HorizontalAlignment="Stretch" Command="{Binding Finder.CancelCommand}" Content="{DynamicResource T.Finder.Cancel}" IsVisible="{Binding Finder.IsRunning}" Theme="{StaticResource PlainButton}" />
+                        </Panel>
+
+                        <ItemsControl Margin="0,14,0,0" ItemsSource="{Binding Finder.Lines}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <DockPanel Margin="0,4">
+                                        <Panel Margin="0,0,8,0">
+                                            <Path Classes="icon waiting" Data="{StaticResource IconWaiting}" IsVisible="{Binding Succeeded, Converter={x:Static ObjectConverters.IsNull}}" />
+                                            <Path Classes="icon good" Data="{StaticResource IconCheck}" IsVisible="{Binding Succeeded, Converter={x:Static v:EqualsConverter.True}}" />
+                                            <Path Classes="icon bad" Data="{StaticResource IconCross}" IsVisible="{Binding Succeeded, Converter={x:Static v:EqualsConverter.False}}" />
+                                        </Panel>
+                                        <TextBlock VerticalAlignment="Center" Text="{Binding Title}" />
+                                    </DockPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <TextBlock Margin="0,8,0,0" AutomationProperties.LiveSetting="Polite" IsVisible="{Binding Finder.Message, Converter={x:Static ObjectConverters.IsNotNull}}" Text="{Binding Finder.Message}" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

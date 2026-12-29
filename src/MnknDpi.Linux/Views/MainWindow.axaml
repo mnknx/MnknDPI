@@ -1,0 +1,35 @@
+<Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="MnknDpi.App.Views.MainWindow"
+        xmlns:v="clr-namespace:MnknDpi.App.Views" xmlns:vm="clr-namespace:MnknDpi.App.ViewModels"
+        Title="MnknDPI"
+        Width="980" Height="700" MinWidth="860" MinHeight="560"
+        Background="{DynamicResource Window}" FontSize="14" Foreground="{DynamicResource Text}"
+        Icon="avares://mnkndpi/Assets/app.png" WindowStartupLocation="CenterScreen">
+    <Grid ColumnDefinitions="196,*">
+        <DockPanel Margin="12,20,12,16" LastChildFill="False">
+            <StackPanel Margin="12,2,0,24" DockPanel.Dock="Top" Orientation="Horizontal" Spacing="10">
+                <Image Width="24" Height="24" Source="avares://mnkndpi/Assets/app.png" />
+                <TextBlock VerticalAlignment="Center" FontSize="16" FontWeight="SemiBold" Text="MnknDPI" />
+            </StackPanel>
+            <RadioButton Content="{DynamicResource T.Nav.Home}" DockPanel.Dock="Top" IsChecked="{Binding Page, Converter={x:Static v:PageConverter.Instance}, ConverterParameter={x:Static vm:Page.Home}}" Tag="{StaticResource IconHome}" Theme="{StaticResource NavItem}" />
+            <RadioButton Content="{DynamicResource T.Nav.Sites}" DockPanel.Dock="Top" IsChecked="{Binding Page, Converter={x:Static v:PageConverter.Instance}, ConverterParameter={x:Static vm:Page.Sites}}" Tag="{StaticResource IconSites}" Theme="{StaticResource NavItem}" />
+            <RadioButton Content="{DynamicResource T.Nav.Activity}" DockPanel.Dock="Top" IsChecked="{Binding Page, Converter={x:Static v:PageConverter.Instance}, ConverterParameter={x:Static vm:Page.Activity}}" Tag="{StaticResource IconActivity}" Theme="{StaticResource NavItem}" />
+            <RadioButton Content="{DynamicResource T.Nav.Settings}" DockPanel.Dock="Bottom" IsChecked="{Binding Page, Converter={x:Static v:PageConverter.Instance}, ConverterParameter={x:Static vm:Page.Settings}}" Tag="{StaticResource IconSettings}" Theme="{StaticResource NavItem}" />
+        </DockPanel>
+
+        <Panel Grid.Column="1" Margin="0,16,0,0">
+            <Panel IsVisible="{Binding Page, Converter={x:Static v:PageConverter.Instance}, ConverterParameter={x:Static vm:Page.Home}}">
+                <v:HomePage DataContext="{Binding Connection}" />
+            </Panel>
+            <Panel IsVisible="{Binding Page, Converter={x:Static v:PageConverter.Instance}, ConverterParameter={x:Static vm:Page.Sites}}">
+                <v:SitesPage DataContext="{Binding Sites}" />
+            </Panel>
+            <Panel IsVisible="{Binding Page, Converter={x:Static v:PageConverter.Instance}, ConverterParameter={x:Static vm:Page.Activity}}">
+                <v:ActivityPage DataContext="{Binding Connection}" />
+            </Panel>
+            <Panel IsVisible="{Binding Page, Converter={x:Static v:PageConverter.Instance}, ConverterParameter={x:Static vm:Page.Settings}}">
+                <v:SettingsPage DataContext="{Binding Settings}" />
+            </Panel>
+        </Panel>
+    </Grid>
+</Window>

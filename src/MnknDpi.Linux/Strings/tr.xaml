@@ -1,0 +1,20 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:s="clr-namespace:System;assembly=System.Runtime">
+    <!-- Texts that differ from Shared/Strings or only exist on Linux. -->
+    <s:String x:Key="T.Theme.System">Sistemle aynı</s:String>
+    <s:String x:Key="T.Language.System">Sistemle aynı</s:String>
+    <s:String x:Key="T.Settings.Startup">Oturum açınca başlat</s:String>
+    <s:String x:Key="T.Settings.Reverse.Detail">İlk parçalar yolda kaybolur, sistem onları yeniden gönderir.</s:String>
+    <s:String x:Key="T.Settings.Address">Tarayıcı için adres</s:String>
+    <s:String x:Key="T.Settings.Address.Detail">Sistemin vekil ayarına uymayan programlara otomatik yapılandırma (PAC) adresi olarak yaz.</s:String>
+    <s:String x:Key="T.Settings.Address.Copy">Kopyala</s:String>
+    <s:String x:Key="T.Dns.none.Detail">Sistemdeki DNS ayarını kullan</s:String>
+    <s:String x:Key="T.Error.SettingRejected">Masaüstü, vekil sunucu ayarını değiştirmeye izin vermedi. Ayar bir kurum tarafından kilitlenmiş olabilir.</s:String>
+    <s:String x:Key="T.Error.ManualSetup">MnknDPI açık, ama bu masaüstünde tarayıcıların uyduğu bir vekil ayarı yok. Ayarlar sayfasındaki adresi tarayıcına yaz.</s:String>
+    <s:String x:Key="T.Error.AlreadyRunning">MnknDPI zaten çalışıyor.</s:String>
+    <s:String x:Key="T.Tray.Hint">MnknDPI arka planda çalışmaya devam ediyor. Pencereyi geri getirmek için programı yeniden aç.</s:String>
+    <s:String x:Key="T.Console.On">MnknDPI açık. Vekil sunucu: {0}</s:String>
+    <s:String x:Key="T.Console.Script">Otomatik yapılandırma (PAC): {0}</s:String>
+    <s:String x:Key="T.Console.Stop">Durdurmak için Ctrl+C.</s:String>
+    <s:String x:Key="T.Console.Manual">Masaüstü ayarı değiştirilmedi; adresi programlarına kendin yazmalısın.</s:String>
+    <s:String x:Key="T.Console.NoDisplay">Grafik ekran bulunamadı. Penceresiz çalıştırmak için: mnkndpi --console</s:String>
+</ResourceDictionary>

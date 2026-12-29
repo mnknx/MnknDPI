@@ -1,0 +1,54 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="MnknDpi.App.Views.SitesPage" xmlns:v="clr-namespace:MnknDpi.App.Views">
+    <DockPanel MaxWidth="900" Margin="12,8,24,24">
+        <StackPanel Margin="0,0,0,12" DockPanel.Dock="Top">
+            <TextBlock Classes="title" Text="{DynamicResource T.Nav.Sites}" />
+            <TextBlock Classes="quiet" Text="{DynamicResource T.Sites.Intro}" />
+        </StackPanel>
+
+        <Border Padding="8" Classes="card" DockPanel.Dock="Top">
+            <ListBox AutomationProperties.Name="{DynamicResource T.Sites.Intro}" Classes="choices" ItemsSource="{Binding Modes}" SelectedItem="{Binding SelectedMode}">
+                <ListBox.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <UniformGrid Rows="1" />
+                    </ItemsPanelTemplate>
+                </ListBox.ItemsPanel>
+            </ListBox>
+        </Border>
+
+        <Border Margin="0,12,0,0" Classes="card" IsEnabled="{Binding UsesList}">
+            <DockPanel>
+                <TextBlock Margin="0,0,0,10" Classes="heading" DockPanel.Dock="Top" Text="{DynamicResource T.Sites.List}" />
+                <DockPanel DockPanel.Dock="Top">
+                    <Button Margin="8,0,0,0" Command="{Binding AddCommand}" Content="{DynamicResource T.Sites.Add}" DockPanel.Dock="Right" Theme="{StaticResource AccentButton}" />
+                    <TextBox AutomationProperties.Name="{DynamicResource T.Sites.Input}" Text="{Binding Input}">
+                        <TextBox.KeyBindings>
+                            <KeyBinding Command="{Binding AddCommand}" Gesture="Enter" />
+                        </TextBox.KeyBindings>
+                    </TextBox>
+                </DockPanel>
+                <Panel Margin="0,8,0,0" DockPanel.Dock="Top">
+                    <TextBlock Classes="quiet" IsVisible="{Binding !IsInputInvalid}" Text="{DynamicResource T.Sites.Hint}" />
+                    <TextBlock FontSize="13" Foreground="{DynamicResource Danger}" IsVisible="{Binding IsInputInvalid}" Text="{DynamicResource T.Sites.Invalid}" />
+                </Panel>
+                <Panel Margin="0,12,0,0">
+                    <ScrollViewer>
+                        <ItemsControl ItemsSource="{Binding Sites}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Padding="0,4" BorderBrush="{DynamicResource Line}" BorderThickness="0,1,0,0">
+                                        <DockPanel>
+                                            <Button AutomationProperties.Name="{DynamicResource T.Sites.Remove}" Command="{Binding $parent[ItemsControl].DataContext.RemoveCommand}" CommandParameter="{Binding}" DockPanel.Dock="Right" Tag="{StaticResource IconRemove}" Theme="{StaticResource IconButton}" />
+                                            <TextBlock VerticalAlignment="Center" Text="{Binding Converter={x:Static v:HostNameConverter.Instance}}" />
+                                        </DockPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                    <TextBlock Classes="quiet" IsVisible="{Binding !Sites.Count}" Text="{DynamicResource T.Sites.Empty}" />
+                </Panel>
+            </DockPanel>
+        </Border>
+    </DockPanel>
+</UserControl>

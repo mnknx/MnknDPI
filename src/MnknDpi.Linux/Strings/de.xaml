@@ -1,0 +1,20 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:s="clr-namespace:System;assembly=System.Runtime">
+    <!-- Texts that differ from Shared/Strings or only exist on Linux. -->
+    <s:String x:Key="T.Theme.System">Wie das System</s:String>
+    <s:String x:Key="T.Language.System">Wie das System</s:String>
+    <s:String x:Key="T.Settings.Startup">Bei der Anmeldung starten</s:String>
+    <s:String x:Key="T.Settings.Reverse.Detail">Die ersten Teile gehen unterwegs verloren und das System sendet sie erneut.</s:String>
+    <s:String x:Key="T.Settings.Address">Adresse für Browser</s:String>
+    <s:String x:Key="T.Settings.Address.Detail">Für Programme, die die Proxy-Einstellung des Systems ignorieren: als Adresse zur automatischen Konfiguration (PAC) eintragen.</s:String>
+    <s:String x:Key="T.Settings.Address.Copy">Kopieren</s:String>
+    <s:String x:Key="T.Dns.none.Detail">DNS-Einstellung des Systems verwenden</s:String>
+    <s:String x:Key="T.Error.SettingRejected">Der Desktop hat die Änderung der Proxy-Einstellung nicht erlaubt. Vielleicht wurde sie von deiner Organisation gesperrt.</s:String>
+    <s:String x:Key="T.Error.ManualSetup">MnknDPI ist eingeschaltet, aber dieser Desktop hat keine Proxy-Einstellung, der Browser folgen. Trage die Adresse aus den Einstellungen in deinem Browser ein.</s:String>
+    <s:String x:Key="T.Error.AlreadyRunning">MnknDPI läuft bereits.</s:String>
+    <s:String x:Key="T.Tray.Hint">MnknDPI läuft im Hintergrund weiter. Öffne das Programm erneut, um das Fenster zurückzuholen.</s:String>
+    <s:String x:Key="T.Console.On">MnknDPI ist eingeschaltet. Proxy: {0}</s:String>
+    <s:String x:Key="T.Console.Script">Automatische Konfiguration (PAC): {0}</s:String>
+    <s:String x:Key="T.Console.Stop">Zum Beenden Strg+C drücken.</s:String>
+    <s:String x:Key="T.Console.Manual">Die Desktop-Einstellung wurde nicht geändert; trage die Adresse selbst in deinen Programmen ein.</s:String>
+    <s:String x:Key="T.Console.NoDisplay">Keine grafische Anzeige gefunden. Ohne Fenster starten: mnkndpi --console</s:String>
+</ResourceDictionary>

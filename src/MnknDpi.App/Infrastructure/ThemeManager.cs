@@ -3,8 +3,6 @@ using Microsoft.Win32;
 
 namespace MnknDpi.App.Infrastructure;
 
-public enum ThemeChoice { System, Light, Dark }
-
 public static class ThemeManager
 {
     private static ResourceDictionary? _current;

@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=MnknDPI
+Comment=Open sites blocked by DPI or DNS
+Comment[tr]=DPI veya DNS ile engellenen siteleri aç
+Comment[de]=Durch DPI oder DNS blockierte Websites öffnen
+Comment[ru]=Открывайте сайты, заблокированные через DPI или DNS
+Exec=mnkndpi
+Icon=mnkndpi
+Terminal=false
+Categories=Network;
+StartupWMClass=mnkndpi

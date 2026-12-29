@@ -7,7 +7,7 @@ using System.Security.Cryptography.X509Certificates;
 using System.Text;
 using MnknDpi.Core.Engine;
 using MnknDpi.Core.Proxy;
-using MnknDpi.Core.Windows;
+using MnknDpi.Core.Platform;
 
 namespace MnknDpi.Core.Tests;
 

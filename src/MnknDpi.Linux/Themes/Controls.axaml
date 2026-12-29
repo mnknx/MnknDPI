@@ -1,0 +1,227 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- Keyboard focus -->
+    <FocusAdornerTemplate x:Key="FocusRing">
+        <Border Margin="-3" BorderBrush="{DynamicResource Accent}" BorderThickness="2" CornerRadius="10" />
+    </FocusAdornerTemplate>
+
+    <!-- Buttons -->
+    <ControlTheme x:Key="PlainButton" TargetType="Button">
+        <Setter Property="Foreground" Value="{DynamicResource Text}" />
+        <Setter Property="Background" Value="{DynamicResource Hover}" />
+        <Setter Property="Padding" Value="16,8" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="FocusAdorner" Value="{StaticResource FocusRing}" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border Padding="{TemplateBinding Padding}" Background="{TemplateBinding Background}" CornerRadius="8">
+                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Content="{TemplateBinding Content}" />
+                </Border>
+            </ControlTemplate>
+        </Setter>
+        <Style Selector="^:pointerover">
+            <Setter Property="Opacity" Value="0.85" />
+        </Style>
+        <Style Selector="^:pressed">
+            <Setter Property="Opacity" Value="0.7" />
+        </Style>
+        <Style Selector="^:disabled">
+            <Setter Property="Opacity" Value="0.45" />
+        </Style>
+    </ControlTheme>
+    <ControlTheme x:Key="AccentButton" BasedOn="{StaticResource PlainButton}" TargetType="Button">
+        <Setter Property="Background" Value="{DynamicResource Accent}" />
+        <Setter Property="Foreground" Value="{DynamicResource OnAccent}" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+    </ControlTheme>
+
+    <!-- Only an icon, which is in Tag -->
+    <ControlTheme x:Key="IconButton" TargetType="Button">
+        <Setter Property="Foreground" Value="{DynamicResource Muted}" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Width" Value="34" />
+        <Setter Property="Height" Value="34" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="FocusAdorner" Value="{StaticResource FocusRing}" />
+        <Setter Property="ToolTip.Tip" Value="{Binding $self.(AutomationProperties.Name)}" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border Background="{TemplateBinding Background}" CornerRadius="8">
+                    <Path HorizontalAlignment="Center" Classes="icon" Data="{TemplateBinding Tag}" />
+                </Border>
+            </ControlTemplate>
+        </Setter>
+        <Style Selector="^:pointerover">
+            <Setter Property="Background" Value="{DynamicResource Hover}" />
+            <Setter Property="Foreground" Value="{DynamicResource Text}" />
+        </Style>
+    </ControlTheme>
+
+    <!-- Navigation: the icon is in Tag -->
+    <ControlTheme x:Key="NavItem" TargetType="RadioButton">
+        <Setter Property="Foreground" Value="{DynamicResource Muted}" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Margin" Value="0,2" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="FocusAdorner" Value="{StaticResource FocusRing}" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border Padding="12,10" Background="{TemplateBinding Background}" CornerRadius="8">
+                    <StackPanel Orientation="Horizontal" Spacing="12">
+                        <Path Classes="icon" Data="{TemplateBinding Tag}" />
+                        <ContentPresenter VerticalAlignment="Center" Content="{TemplateBinding Content}" />
+                    </StackPanel>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+        <Style Selector="^:pointerover">
+            <Setter Property="Foreground" Value="{DynamicResource Text}" />
+        </Style>
+        <Style Selector="^:checked">
+            <Setter Property="Background" Value="{DynamicResource Panel}" />
+            <Setter Property="Foreground" Value="{DynamicResource Text}" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+        </Style>
+    </ControlTheme>
+
+    <!-- An entry of ListBox.choices -->
+    <ControlTheme x:Key="ChoiceItem" TargetType="ListBoxItem">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="FocusAdorner" Value="{StaticResource FocusRing}" />
+        <Setter Property="AutomationProperties.Name" Value="{Binding Title}" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border Padding="12,9" Background="{TemplateBinding Background}" CornerRadius="8">
+                    <DockPanel>
+                        <Panel Width="18" Height="18" Margin="0,2,12,0" VerticalAlignment="Top">
+                            <Ellipse Name="Ring" Stroke="{DynamicResource Track}" StrokeThickness="2" />
+                            <Ellipse Name="Dot" Width="8" Height="8" Fill="{DynamicResource OnAccent}" IsVisible="False" />
+                        </Panel>
+                        <StackPanel Spacing="1">
+                            <TextBlock FontWeight="SemiBold" Text="{Binding Title}" />
+                            <TextBlock Classes="quiet" Text="{Binding Detail}" />
+                        </StackPanel>
+                    </DockPanel>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+        <Style Selector="^:pointerover">
+            <Setter Property="Background" Value="{DynamicResource Hover}" />
+        </Style>
+        <Style Selector="^:selected">
+            <Setter Property="Background" Value="{DynamicResource AccentSoft}" />
+            <Style Selector="^ /template/ Ellipse#Ring">
+                <Setter Property="Fill" Value="{DynamicResource Accent}" />
+                <Setter Property="Stroke" Value="{DynamicResource Accent}" />
+            </Style>
+            <Style Selector="^ /template/ Ellipse#Dot">
+                <Setter Property="IsVisible" Value="True" />
+            </Style>
+        </Style>
+    </ControlTheme>
+
+    <!-- An entry of a ComboBox -->
+    <ControlTheme x:Key="DropDownItem" TargetType="ComboBoxItem">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{DynamicResource Text}" />
+        <Setter Property="AutomationProperties.Name" Value="{Binding Title}" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border Margin="4,1" Padding="10,8" Background="{TemplateBinding Background}" CornerRadius="6">
+                    <StackPanel MaxWidth="280">
+                        <TextBlock Text="{Binding Title}" />
+                        <TextBlock Classes="quiet" FontSize="12" IsVisible="{Binding Detail, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" Text="{Binding Detail}" />
+                    </StackPanel>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+        <Style Selector="^:selected">
+            <Setter Property="Background" Value="{DynamicResource AccentSoft}" />
+        </Style>
+        <Style Selector="^:pointerover">
+            <Setter Property="Background" Value="{DynamicResource Hover}" />
+        </Style>
+    </ControlTheme>
+
+    <!-- On/off switch -->
+    <ControlTheme x:Key="Switch" TargetType="CheckBox">
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="FocusAdorner" Value="{StaticResource FocusRing}" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border Name="Track" Width="42" Height="24" Background="{DynamicResource Track}" CornerRadius="12">
+                    <Ellipse Name="Knob" Width="16" Height="16" Margin="4,0" HorizontalAlignment="Left" Fill="White" RenderTransform="translateX(0px)">
+                        <Ellipse.Transitions>
+                            <Transitions>
+                                <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.12" />
+                            </Transitions>
+                        </Ellipse.Transitions>
+                    </Ellipse>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+        <Style Selector="^:checked /template/ Border#Track">
+            <Setter Property="Background" Value="{DynamicResource Accent}" />
+        </Style>
+        <Style Selector="^:checked /template/ Ellipse#Knob">
+            <Setter Property="Fill" Value="{DynamicResource OnAccent}" />
+            <Setter Property="RenderTransform" Value="translateX(18px)" />
+        </Style>
+        <Style Selector="^:disabled">
+            <Setter Property="Opacity" Value="0.45" />
+        </Style>
+    </ControlTheme>
+
+    <!-- The main switch. It is a button because the state belongs to the engine, not to the control. -->
+    <ControlTheme x:Key="HeroSwitch" TargetType="Button">
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="FocusAdorner">
+            <FocusAdornerTemplate>
+                <Border Margin="-5" BorderBrush="{DynamicResource Text}" BorderThickness="2" CornerRadius="41" />
+            </FocusAdornerTemplate>
+        </Setter>
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border Name="Track" Width="136" Height="72" Background="{DynamicResource Track}" CornerRadius="36">
+                    <Panel Name="Knob" Width="56" Height="56" Margin="8,0" HorizontalAlignment="Left" RenderTransform="translateX(0px)" TextElement.Foreground="#4A5159">
+                        <Panel.Transitions>
+                            <Transitions>
+                                <TransformOperationsTransition Easing="CubicEaseOut" Property="RenderTransform" Duration="0:0:0.22" />
+                            </Transitions>
+                        </Panel.Transitions>
+                        <Ellipse Fill="White" />
+                        <Viewbox Width="26" Height="26">
+                            <Path Classes="icon" Data="{StaticResource IconPower}" />
+                        </Viewbox>
+                    </Panel>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+        <Style Selector="^.on /template/ Border#Track">
+            <Setter Property="Background" Value="#4FD39B" />
+        </Style>
+        <Style Selector="^.on /template/ Panel#Knob">
+            <Setter Property="RenderTransform" Value="translateX(64px)" />
+            <Setter Property="TextElement.Foreground" Value="#0B7A50" />
+        </Style>
+        <Style Selector="^:disabled">
+            <Setter Property="Opacity" Value="0.6" />
+        </Style>
+    </ControlTheme>
+
+    <!-- A settings line: title in Header, optional explanation in Tag, control as content -->
+    <ControlTheme x:Key="Row" TargetType="HeaderedContentControl">
+        <Setter Property="Template">
+            <ControlTemplate>
+                <DockPanel MinHeight="40" Margin="0,6">
+                    <ContentPresenter Margin="24,0,0,0" VerticalAlignment="Center" Content="{TemplateBinding Content}" DockPanel.Dock="Right" />
+                    <StackPanel VerticalAlignment="Center" Spacing="1">
+                        <TextBlock Text="{TemplateBinding Header}" />
+                        <TextBlock Classes="quiet" IsVisible="{TemplateBinding Tag, Converter={x:Static ObjectConverters.IsNotNull}}" Text="{TemplateBinding Tag}" />
+                    </StackPanel>
+                </DockPanel>
+            </ControlTemplate>
+        </Setter>
+    </ControlTheme>
+</ResourceDictionary>

@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 jobs:
-  build:
+  windows:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
@@ -18,3 +18,27 @@ jobs:
           dotnet-version: 10.0.x
       - run: dotnet build src/MnknDpi.App -c Release
       - run: dotnet test tests/MnknDpi.Core.Tests -c Release
+
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - run: sudo apt-get update && sudo apt-get install -y xvfb libglib2.0-bin gsettings-desktop-schemas libxcursor1 libxi6 libxrandr2 libfontconfig1 libice6 libsm6
+      - run: dotnet test tests/MnknDpi.Core.Tests -c Release
+      - name: Draw every page
+        run: |
+          dotnet build src/MnknDpi.Linux
+          xvfb-run -a src/MnknDpi.Linux/bin/Debug/net10.0/mnkndpi --screenshots screenshots
+          test "$(ls screenshots | wc -l)" -eq 40
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux-screenshots
+          path: screenshots
+      - name: Install the package and use it
+        run: |
+          bash packaging/linux/package.sh 0.0.1 artifacts
+          sudo apt-get install -y ./artifacts/mnkndpi_0.0.1_amd64.deb
+          bash packaging/linux/smoke-test.sh

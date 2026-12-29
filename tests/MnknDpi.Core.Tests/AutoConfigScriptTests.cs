@@ -36,12 +36,12 @@ public unsafe partial class AutoConfigScriptTests
         }
     }
 
-    [Fact]
+    [WindowsFact]
     public void LocalAddressesAreNeverProxied() => Assert.Equal(
         ["proxy", "proxy", Direct, Direct, Direct, Direct, Direct],
         Decide(SiteMode.All, [], "discord.com", "WWW.Example.ORG", "printer", "nas.local", "127.0.0.1", "192.168.1.1", "[::1]"));
 
-    [Fact]
+    [WindowsFact]
     public void ListIncludesSubdomains()
     {
         string[] hosts = ["discord.com", "CDN.discord.com", "notdiscord.com", "toString.example.com"];

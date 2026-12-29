@@ -1,0 +1,20 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:s="clr-namespace:System;assembly=System.Runtime">
+    <!-- Texts that differ from Shared/Strings or only exist on Linux. -->
+    <s:String x:Key="T.Theme.System">Как в системе</s:String>
+    <s:String x:Key="T.Language.System">Как в системе</s:String>
+    <s:String x:Key="T.Settings.Startup">Запускать при входе в систему</s:String>
+    <s:String x:Key="T.Settings.Reverse.Detail">Первые части теряются в пути, и система отправляет их снова.</s:String>
+    <s:String x:Key="T.Settings.Address">Адрес для браузеров</s:String>
+    <s:String x:Key="T.Settings.Address.Detail">Для программ, которые не следуют настройке прокси системы: укажите его как адрес автоматической настройки (PAC).</s:String>
+    <s:String x:Key="T.Settings.Address.Copy">Копировать</s:String>
+    <s:String x:Key="T.Dns.none.Detail">Использовать настройку DNS системы</s:String>
+    <s:String x:Key="T.Error.SettingRejected">Рабочий стол не разрешил изменить настройку прокси. Возможно, её заблокировала ваша организация.</s:String>
+    <s:String x:Key="T.Error.ManualSetup">MnknDPI включён, но на этом рабочем столе нет настройки прокси, которой следуют браузеры. Укажите в браузере адрес со страницы настроек.</s:String>
+    <s:String x:Key="T.Error.AlreadyRunning">MnknDPI уже запущен.</s:String>
+    <s:String x:Key="T.Tray.Hint">MnknDPI продолжает работать в фоне. Чтобы вернуть окно, запустите программу ещё раз.</s:String>
+    <s:String x:Key="T.Console.On">MnknDPI включён. Прокси: {0}</s:String>
+    <s:String x:Key="T.Console.Script">Автоматическая настройка (PAC): {0}</s:String>
+    <s:String x:Key="T.Console.Stop">Нажмите Ctrl+C, чтобы остановить.</s:String>
+    <s:String x:Key="T.Console.Manual">Настройка рабочего стола не изменена; укажите адрес в программах самостоятельно.</s:String>
+    <s:String x:Key="T.Console.NoDisplay">Графический дисплей не найден. Запуск без окна: mnkndpi --console</s:String>
+</ResourceDictionary>

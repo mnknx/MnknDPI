@@ -1,17 +1,19 @@
+using System.Runtime.Versioning;
 using Microsoft.Win32;
-using MnknDpi.Core.Windows;
+using MnknDpi.Core.Platform;
 
 namespace MnknDpi.Core.Tests;
 
 /// <summary>Uses a connection name of its own, so the proxy setting of the computer is not touched.</summary>
-public sealed class SystemProxyTests : IDisposable
+[SupportedOSPlatform("windows")]
+public sealed class WindowsProxyTests : IDisposable
 {
     private const string Connection = "MnknDPI test";
     private static readonly Uri Ours = new("http://127.0.0.1:8881/mnkn.pac?v=1");
     private readonly string _folder = Directory.CreateTempSubdirectory("mnkndpi").FullName;
 
     private string Backup => Path.Combine(_folder, "sub", "proxy.json");
-    private SystemProxy Create() => new(Backup, Connection);
+    private WindowsProxy Create() => new(Backup, Connection);
 
     public void Dispose()
     {
@@ -20,7 +22,7 @@ public sealed class SystemProxyTests : IDisposable
         key?.DeleteValue(Connection, throwOnMissingValue: false);
     }
 
-    [Fact]
+    [WindowsFact]
     public void OriginalSettingComesBackEvenAfterACrash()
     {
         var original = Create().Read();
@@ -38,11 +40,11 @@ public sealed class SystemProxyTests : IDisposable
         Assert.False(File.Exists(Backup));
     }
 
-    [Fact]
+    [WindowsFact]
     public void SettingChangedBySomeoneElseIsLeftAlone()
     {
         Create().Apply(Ours);
-        new SystemProxy(Path.Combine(_folder, "other.json"), Connection).Apply(new Uri("http://proxy.example.com/company.pac"));
+        new WindowsProxy(Path.Combine(_folder, "other.json"), Connection).Apply(new Uri("http://proxy.example.com/company.pac"));
         Create().Restore();
         Assert.Equal("http://proxy.example.com/company.pac", Create().Read().Script);
         // And a script that was there before us is brought back.
@@ -51,7 +53,7 @@ public sealed class SystemProxyTests : IDisposable
         Assert.Equal("http://proxy.example.com/company.pac", Create().Read().Script);
     }
 
-    [Fact]
+    [WindowsFact]
     public void RestoreWithoutApplyDoesNothing()
     {
         var before = Create().Read();

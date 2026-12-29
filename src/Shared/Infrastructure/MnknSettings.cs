@@ -6,6 +6,8 @@ using MnknDpi.Core.Engine;
 
 namespace MnknDpi.App.Infrastructure;
 
+public enum ThemeChoice { System, Light, Dark }
+
 public sealed class MnknSettings
 {
     public string Language { get; set; } = Texts.System;
@@ -59,7 +61,10 @@ public sealed class SettingsStore
     public event Action? EngineOptionsChanged;
 
     /// <summary>Where the app keeps its files.</summary>
-    public static string Folder { get; } = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "MnknDPI");
+    public static string Folder { get; } = Path.Combine(ApplicationData, "MnknDPI");
+
+    /// <summary>The settings of all programs of the user. On a new Linux system the folder may not exist yet.</summary>
+    public static string ApplicationData => Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData, Environment.SpecialFolderOption.DoNotVerify);
 
     public static SettingsStore Load()
     {

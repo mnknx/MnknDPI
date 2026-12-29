@@ -50,6 +50,7 @@ public sealed class FinderViewModel : Observable
         Message = null;
         _cancellation = new CancellationTokenSource();
         Raise(nameof(IsRunning));
+        Command.Refresh();
         try
         {
             var result = await _connection.FindAsync(host, new Progress<FinderProgress>(Show), _cancellation.Token);
@@ -69,7 +70,7 @@ public sealed class FinderViewModel : Observable
             _cancellation.Dispose();
             _cancellation = null;
             Raise(nameof(IsRunning));
-            System.Windows.Input.CommandManager.InvalidateRequerySuggested();
+            Command.Refresh();
         }
     }
 

@@ -1,27 +1,20 @@
 using System.ComponentModel;
 using System.Runtime.InteropServices;
+using System.Runtime.Versioning;
 using System.Text.Json;
 using MnknDpi.Core.Proxy;
 
-namespace MnknDpi.Core.Windows;
+namespace MnknDpi.Core.Platform;
 
-public interface ISystemProxy
-{
-    /// <summary>
-    /// Points Windows at the proxy that serves this script. Browsers follow the script; programs that
-    /// only know the classic setting, such as the Discord updater, use the proxy for everything.
-    /// </summary>
-    /// <exception cref="Win32Exception">Windows did not accept the setting.</exception>
-    void Apply(Uri script);
-
-    /// <summary>Brings back the setting from before the first <see cref="Apply"/>, also after a crash. Does nothing otherwise.</summary>
-    void Restore();
-}
-
-/// <summary>Changes the proxy setting of the current user, which needs no administrator rights.</summary>
+/// <summary>
+/// Changes the Windows proxy setting of the current user, which needs no administrator rights.
+/// Browsers follow the script; programs that only know the classic setting, such as the Discord
+/// updater, use the proxy for everything.
+/// </summary>
 /// <param name="backupPath">Where the original setting is kept while ours is active.</param>
 /// <param name="connection">Null for the setting that networks normally use; tests use a name of their own.</param>
-public sealed unsafe partial class SystemProxy(string backupPath, string? connection = null) : ISystemProxy
+[SupportedOSPlatform("windows")]
+public sealed unsafe partial class WindowsProxy(string backupPath, string? connection = null) : ISystemProxy
 {
     private const int PerConnectionOption = 75, SettingsChanged = 39, Refresh = 37;
     private const int Flags = 1, ProxyServer = 2, ProxyBypass = 3, AutoConfigUrl = 4, FlagsWithAutoDetect = 10;
@@ -68,8 +61,7 @@ public sealed unsafe partial class SystemProxy(string backupPath, string? connec
         }
     }
 
-    private static bool IsOurs(State state) =>
-        Uri.TryCreate(state.Script, UriKind.Absolute, out var uri) && uri.IsLoopback && uri.AbsolutePath == AutoConfigScript.Path;
+    private static bool IsOurs(State state) => AutoConfigScript.IsLocalAddress(state.Script);
 
     internal State Read()
     {

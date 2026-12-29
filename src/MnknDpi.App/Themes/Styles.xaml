@@ -3,7 +3,7 @@
     <FontFamily x:Key="Icons">Segoe Fluent Icons, Segoe MDL2 Assets</FontFamily>
     <BooleanToVisibilityConverter x:Key="VisibleIfTrue" />
 
-    <!-- Same drawing as tools/make-icons.ps1 -->
+    <!-- Same drawing as Assets/app.ico -->
     <DrawingImage x:Key="Logo">
         <DrawingImage.Drawing>
             <DrawingGroup>
